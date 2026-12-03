@@ -1,0 +1,2406 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "seed": 7,
+ "cases": [
+  {
+   "id": "5d76cf8551f99a001083fb43-26:keyword",
+   "chunk_id": "5d76cf8551f99a001083fb43-26",
+   "tmdb_id": 438146,
+   "title": "Birds of Passage",
+   "text_sha1": "accdc8365241112f2d759deb5d327ba9bb12f6b7",
+   "style": "keyword",
+   "question": "How does the reviewer describe the cinematic shorthand used when the ritual is surrounded by men with machine guns?",
+   "overlap": 0.7
+  },
+  {
+   "id": "5d76cf8551f99a001083fb43-26:paraphrase",
+   "chunk_id": "5d76cf8551f99a001083fb43-26",
+   "tmdb_id": 438146,
+   "title": "Birds of Passage",
+   "text_sha1": "accdc8365241112f2d759deb5d327ba9bb12f6b7",
+   "style": "paraphrase",
+   "question": "What is the critic's take on the visual contrast between the traditional ceremony and the presence of armed guards?",
+   "overlap": 0.1
+  },
+  {
+   "id": "6969364fdb1163ce87079030-1:keyword",
+   "chunk_id": "6969364fdb1163ce87079030-1",
+   "tmdb_id": 11901,
+   "title": "High Plains Drifter",
+   "text_sha1": "9303c92c12159e11e5951336e46ba7025bffb5b4",
+   "style": "keyword",
+   "question": "Why does the reviewer suggest the townspeople needed outside help instead of using their rifles, and what does the flashback of the bullwhipping imply about the stranger's nature?",
+   "overlap": 0.286
+  },
+  {
+   "id": "6969364fdb1163ce87079030-1:paraphrase",
+   "chunk_id": "6969364fdb1163ce87079030-1",
+   "tmdb_id": 11901,
+   "title": "High Plains Drifter",
+   "text_sha1": "9303c92c12159e11e5951336e46ba7025bffb5b4",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the local residents' inability to defend themselves, and how do the violent memories reveal the true identity of the visitor?",
+   "overlap": 0.077
+  },
+  {
+   "id": "5ea061eff1b571001a8f36a4-8:keyword",
+   "chunk_id": "5ea061eff1b571001a8f36a4-8",
+   "tmdb_id": 545609,
+   "title": "Extraction",
+   "text_sha1": "535db0bc8dae91d616a61efaa16402b8c3ffbd18",
+   "style": "keyword",
+   "question": "Why does the reviewer consider Chris Hemsworth underrated, and how does the film's focus on action affect the story?",
+   "overlap": 0.6
+  },
+  {
+   "id": "5ea061eff1b571001a8f36a4-8:paraphrase",
+   "chunk_id": "5ea061eff1b571001a8f36a4-8",
+   "tmdb_id": 545609,
+   "title": "Extraction",
+   "text_sha1": "535db0bc8dae91d616a61efaa16402b8c3ffbd18",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the lead performer's status in the industry, and how does the emphasis on combat sequences impact the narrative depth?",
+   "overlap": 0.083
+  },
+  {
+   "id": "66d56320b4e5df6cfccb6fc2-0:keyword",
+   "chunk_id": "66d56320b4e5df6cfccb6fc2-0",
+   "tmdb_id": 429,
+   "title": "The Good, the Bad and the Ugly",
+   "text_sha1": "ab60d5256bb5d7624aed608ffb780618d4ce3e28",
+   "style": "keyword",
+   "question": "How does the reviewer describe the dynamic between Clint Eastwood and Eli Wallach in their partnership?",
+   "overlap": 0.556
+  },
+  {
+   "id": "66d56320b4e5df6cfccb6fc2-0:paraphrase",
+   "chunk_id": "66d56320b4e5df6cfccb6fc2-0",
+   "tmdb_id": 429,
+   "title": "The Good, the Bad and the Ugly",
+   "text_sha1": "ab60d5256bb5d7624aed608ffb780618d4ce3e28",
+   "style": "paraphrase",
+   "question": "What is the nature of the alliance formed by the two main characters as they attempt to deceive the officials and split the prize?",
+   "overlap": 0.0
+  },
+  {
+   "id": "60abe5ecd18b240058f653af-2:keyword",
+   "chunk_id": "60abe5ecd18b240058f653af-2",
+   "tmdb_id": 658,
+   "title": "Goldfinger",
+   "text_sha1": "f1d1fea83165cc2bc963fbb1c3df0b649286b453",
+   "style": "keyword",
+   "question": "Why did the reviewer feel Honor Blackman's performance as Pussy Galore failed to engage them, and which specific action sequences were criticized as lame?",
+   "overlap": 0.286
+  },
+  {
+   "id": "60abe5ecd18b240058f653af-2:paraphrase",
+   "chunk_id": "60abe5ecd18b240058f653af-2",
+   "tmdb_id": 658,
+   "title": "Goldfinger",
+   "text_sha1": "f1d1fea83165cc2bc963fbb1c3df0b649286b453",
+   "style": "paraphrase",
+   "question": "What was the critic's reaction to the lead female antagonist's acting, and which particular stunt scenes were deemed unconvincing?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6a7d321da1f32417fda07416-2:keyword",
+   "chunk_id": "6a7d321da1f32417fda07416-2",
+   "tmdb_id": 1122573,
+   "title": "In the Grey",
+   "text_sha1": "074599093debfa98f48ce561f9bbcbf90c2dceeb",
+   "style": "keyword",
+   "question": "Why does the reviewer describe the villains as harmless cardboard cutouts and how does this affect the tension?",
+   "overlap": 0.625
+  },
+  {
+   "id": "6a7d321da1f32417fda07416-2:paraphrase",
+   "chunk_id": "6a7d321da1f32417fda07416-2",
+   "tmdb_id": 1122573,
+   "title": "In the Grey",
+   "text_sha1": "074599093debfa98f48ce561f9bbcbf90c2dceeb",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the depth of the main performers' roles and the threat level posed by the antagonists?",
+   "overlap": 0.0
+  },
+  {
+   "id": "63530114880c9200796d1c85-1:keyword",
+   "chunk_id": "63530114880c9200796d1c85-1",
+   "tmdb_id": 954,
+   "title": "Mission: Impossible",
+   "text_sha1": "464f90b3e88ee2e270e3a614741cab56239b20ae",
+   "style": "keyword",
+   "question": "How does the reviewer describe the scale and intimacy of the action compared to the later installments?",
+   "overlap": 0.5
+  },
+  {
+   "id": "63530114880c9200796d1c85-1:paraphrase",
+   "chunk_id": "63530114880c9200796d1c85-1",
+   "tmdb_id": 954,
+   "title": "Mission: Impossible",
+   "text_sha1": "464f90b3e88ee2e270e3a614741cab56239b20ae",
+   "style": "paraphrase",
+   "question": "In what way does the critic feel the tension and stakes are more personal in this initial entry than in the subsequent sequels?",
+   "overlap": 0.2
+  },
+  {
+   "id": "67e849266b367d469567d2f0-0:keyword",
+   "chunk_id": "67e849266b367d469567d2f0-0",
+   "tmdb_id": 501929,
+   "title": "The Mitchells vs. the Machines",
+   "text_sha1": "4539078aa1cbe199264b6581c3e85ea85e80377b",
+   "style": "keyword",
+   "question": "What does the reviewer say about the effectiveness of armies and navies when the film's technology cuts off the wifi?",
+   "overlap": 0.444
+  },
+  {
+   "id": "67e849266b367d469567d2f0-0:paraphrase",
+   "chunk_id": "67e849266b367d469567d2f0-0",
+   "tmdb_id": 501929,
+   "title": "The Mitchells vs. the Machines",
+   "text_sha1": "4539078aa1cbe199264b6581c3e85ea85e80377b",
+   "style": "paraphrase",
+   "question": "According to the critic, how useful are military forces if the digital infrastructure that manages essential resources is disabled?",
+   "overlap": 0.091
+  },
+  {
+   "id": "630184647d41aa0079bd971e-1:keyword",
+   "chunk_id": "630184647d41aa0079bd971e-1",
+   "tmdb_id": 564,
+   "title": "The Mummy",
+   "text_sha1": "e1f98e74cc407f0fce45a0e38727c1d44541af09",
+   "style": "keyword",
+   "question": "How does the reviewer describe the balance between comedy and horror in the film, and who do they credit for this?",
+   "overlap": 0.5
+  },
+  {
+   "id": "630184647d41aa0079bd971e-1:paraphrase",
+   "chunk_id": "630184647d41aa0079bd971e-1",
+   "tmdb_id": 564,
+   "title": "The Mummy",
+   "text_sha1": "e1f98e74cc407f0fce45a0e38727c1d44541af09",
+   "style": "paraphrase",
+   "question": "In what way does the critic say the director mixes humor with scary elements, and which actors are highlighted for providing comic relief?",
+   "overlap": 0.077
+  },
+  {
+   "id": "64b6a34b78570e00c6d606f1-2:keyword",
+   "chunk_id": "64b6a34b78570e00c6d606f1-2",
+   "tmdb_id": 961323,
+   "title": "Nimona",
+   "text_sha1": "4ddeaac481a5f133f665336f489651567193860f",
+   "style": "keyword",
+   "question": "What is the meaning behind the names Ballister Braveheart and Ambrosius Goldenloin?",
+   "overlap": 0.857
+  },
+  {
+   "id": "64b6a34b78570e00c6d606f1-2:paraphrase",
+   "chunk_id": "64b6a34b78570e00c6d606f1-2",
+   "tmdb_id": 961323,
+   "title": "Nimona",
+   "text_sha1": "4ddeaac481a5f133f665336f489651567193860f",
+   "style": "paraphrase",
+   "question": "Do the monikers of the two male leads have any specific etymological significance?",
+   "overlap": 0.143
+  },
+  {
+   "id": "5e87d446b84f940014c8f32c-0:keyword",
+   "chunk_id": "5e87d446b84f940014c8f32c-0",
+   "tmdb_id": 150540,
+   "title": "Inside Out",
+   "text_sha1": "5402bb99943f22fcd769a9f01e27d4aab658402f",
+   "style": "keyword",
+   "question": "How does the reviewer suggest the depth of the message changes depending on the age of the child watching it?",
+   "overlap": 0.222
+  },
+  {
+   "id": "5e87d446b84f940014c8f32c-0:paraphrase",
+   "chunk_id": "5e87d446b84f940014c8f32c-0",
+   "tmdb_id": 150540,
+   "title": "Inside Out",
+   "text_sha1": "5402bb99943f22fcd769a9f01e27d4aab658402f",
+   "style": "paraphrase",
+   "question": "In what way does the critic propose that the complexity of the emotional themes shifts based on the maturity level of the young audience?",
+   "overlap": 0.167
+  },
+  {
+   "id": "5c180e50c3a36866bd388ea8-2:keyword",
+   "chunk_id": "5c180e50c3a36866bd388ea8-2",
+   "tmdb_id": 322,
+   "title": "Mystic River",
+   "text_sha1": "fd17ae58d72a3f9bb6dc171c53385abb0dd20f15",
+   "style": "keyword",
+   "question": "How does the reviewer compare the film's pacing and character development to 'Sleepers'?",
+   "overlap": 0.143
+  },
+  {
+   "id": "5c180e50c3a36866bd388ea8-2:paraphrase",
+   "chunk_id": "5c180e50c3a36866bd388ea8-2",
+   "tmdb_id": 322,
+   "title": "Mystic River",
+   "text_sha1": "fd17ae58d72a3f9bb6dc171c53385abb0dd20f15",
+   "style": "paraphrase",
+   "question": "In what way does the critic say this story handles its narrative structure and protagonist arcs differently than the 1996 crime picture?",
+   "overlap": 0.083
+  },
+  {
+   "id": "5ce6c9ac0e0a26426accf8ce-2:keyword",
+   "chunk_id": "5ce6c9ac0e0a26426accf8ce-2",
+   "tmdb_id": 812,
+   "title": "Aladdin",
+   "text_sha1": "a265c1c4473a6610ef3f0f1a0090c88b351bfe60",
+   "style": "keyword",
+   "question": "Why does the reviewer think the villain's motivation is a cliche, and how does John Freeman's voice help?",
+   "overlap": 0.333
+  },
+  {
+   "id": "5ce6c9ac0e0a26426accf8ce-2:paraphrase",
+   "chunk_id": "5ce6c9ac0e0a26426accf8ce-2",
+   "tmdb_id": 812,
+   "title": "Aladdin",
+   "text_sha1": "a265c1c4473a6610ef3f0f1a0090c88b351bfe60",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the antagonist's reason for seeking control, and how does the actor's vocal performance compensate for it?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6094662e9f0e19007a5c4ce1-5:keyword",
+   "chunk_id": "6094662e9f0e19007a5c4ce1-5",
+   "tmdb_id": 637649,
+   "title": "Wrath of Man",
+   "text_sha1": "a507e45d4048c2595fe31ff14570ee3befb44224",
+   "style": "keyword",
+   "question": "Why does the reviewer say the second half of the film feels formulaic and that the secondary characters lack development?",
+   "overlap": 0.727
+  },
+  {
+   "id": "6094662e9f0e19007a5c4ce1-5:paraphrase",
+   "chunk_id": "6094662e9f0e19007a5c4ce1-5",
+   "tmdb_id": 637649,
+   "title": "Wrath of Man",
+   "text_sha1": "a507e45d4048c2595fe31ff14570ee3befb44224",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the pacing of the latter section and the depth given to the supporting cast?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6ad4af838f1f0ebca920cc1a-11:keyword",
+   "chunk_id": "6ad4af838f1f0ebca920cc1a-11",
+   "tmdb_id": 580175,
+   "title": "Another Round",
+   "text_sha1": "97d319e23d2956732de1b76f2aea23fedc551849",
+   "style": "keyword",
+   "question": "Why did the reviewer find it significant that the students noticed the teacher's errors before he did?",
+   "overlap": 0.25
+  },
+  {
+   "id": "6ad4af838f1f0ebca920cc1a-11:paraphrase",
+   "chunk_id": "6ad4af838f1f0ebca920cc1a-11",
+   "tmdb_id": 580175,
+   "title": "Another Round",
+   "text_sha1": "97d319e23d2956732de1b76f2aea23fedc551849",
+   "style": "paraphrase",
+   "question": "What aspect of the pupils' awareness regarding the instructor's decline impressed the critic the most?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6658ba70bce2ac968950634b-0:keyword",
+   "chunk_id": "6658ba70bce2ac968950634b-0",
+   "tmdb_id": 646,
+   "title": "Dr. No",
+   "text_sha1": "3e65719243def724a2a5050de6e19f665eaf539b",
+   "style": "keyword",
+   "question": "Why does the reviewer say Dr. No hardly features at all and fails to create fear?",
+   "overlap": 0.429
+  },
+  {
+   "id": "6658ba70bce2ac968950634b-0:paraphrase",
+   "chunk_id": "6658ba70bce2ac968950634b-0",
+   "tmdb_id": 646,
+   "title": "Dr. No",
+   "text_sha1": "3e65719243def724a2a5050de6e19f665eaf539b",
+   "style": "paraphrase",
+   "question": "In what way does the antagonist fail to generate tension or appear frequently enough to be threatening?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5cb08d739251412fb023d90d-1:keyword",
+   "chunk_id": "5cb08d739251412fb023d90d-1",
+   "tmdb_id": 281957,
+   "title": "The Revenant",
+   "text_sha1": "755ba03e6fb4a8eb011ed32aa83270997d5b5c82",
+   "style": "keyword",
+   "question": "Why did the reviewer feel less engaged with the protagonist despite the characters being humanised?",
+   "overlap": 0.625
+  },
+  {
+   "id": "5cb08d739251412fb023d90d-1:paraphrase",
+   "chunk_id": "5cb08d739251412fb023d90d-1",
+   "tmdb_id": 281957,
+   "title": "The Revenant",
+   "text_sha1": "755ba03e6fb4a8eb011ed32aa83270997d5b5c82",
+   "style": "paraphrase",
+   "question": "What caused the critic to lose interest in the main figure during most of the runtime?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5b934e4b0e0a2619820023d1-0:keyword",
+   "chunk_id": "5b934e4b0e0a2619820023d1-0",
+   "tmdb_id": 935,
+   "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+   "text_sha1": "1edf9c5512221e6c41e38540f7c4a67d3a097aa5",
+   "style": "keyword",
+   "question": "How does the reviewer describe the three plot strands involving the Air Force base commander, the B52 crew, and the Pentagon war room?",
+   "overlap": 0.786
+  },
+  {
+   "id": "5b934e4b0e0a2619820023d1-0:paraphrase",
+   "chunk_id": "5b934e4b0e0a2619820023d1-0",
+   "tmdb_id": 935,
+   "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+   "text_sha1": "1edf9c5512221e6c41e38540f7c4a67d3a097aa5",
+   "style": "paraphrase",
+   "question": "What are the three distinct narrative threads the critic identifies that converge to cause the global catastrophe?",
+   "overlap": 0.1
+  },
+  {
+   "id": "6a486ec2224637f0a62d3a44-2:keyword",
+   "chunk_id": "6a486ec2224637f0a62d3a44-2",
+   "tmdb_id": 1228710,
+   "title": "The Mandalorian and Grogu",
+   "text_sha1": "c268a334f070b5b5a38d3faea5a43df7cd634041",
+   "style": "keyword",
+   "question": "Why does the reviewer feel Grogu's connection to The Force was underwhelming and made him a passive observer?",
+   "overlap": 0.556
+  },
+  {
+   "id": "6a486ec2224637f0a62d3a44-2:paraphrase",
+   "chunk_id": "6a486ec2224637f0a62d3a44-2",
+   "tmdb_id": 1228710,
+   "title": "The Mandalorian and Grogu",
+   "text_sha1": "c268a334f070b5b5a38d3faea5a43df7cd634041",
+   "style": "paraphrase",
+   "question": "What is the critic's main complaint regarding the baby character's lack of agency and diminished magical abilities during the action sequences?",
+   "overlap": 0.071
+  },
+  {
+   "id": "61b7b71ce263bb0041cbaa16-1:keyword",
+   "chunk_id": "61b7b71ce263bb0041cbaa16-1",
+   "tmdb_id": 597208,
+   "title": "Nightmare Alley",
+   "text_sha1": "d03aad5b09cea6766f7175e3994adee8076389d8",
+   "style": "keyword",
+   "question": "Why does the reviewer think the slow burn is worth the investment and how does knowing the con from the start affect the audience?",
+   "overlap": 0.636
+  },
+  {
+   "id": "61b7b71ce263bb0041cbaa16-1:paraphrase",
+   "chunk_id": "61b7b71ce263bb0041cbaa16-1",
+   "tmdb_id": 597208,
+   "title": "Nightmare Alley",
+   "text_sha1": "d03aad5b09cea6766f7175e3994adee8076389d8",
+   "style": "paraphrase",
+   "question": "Does the critic believe the pacing justifies the commitment, and what is the effect of the viewers knowing the deception immediately?",
+   "overlap": 0.0
+  },
+  {
+   "id": "58d2ada5c3a368127c000de2-2:keyword",
+   "chunk_id": "58d2ada5c3a368127c000de2-2",
+   "tmdb_id": 578,
+   "title": "Jaws",
+   "text_sha1": "1abc64b2ccfbd5a2ddf3c170eedeb24ef26c579a",
+   "style": "keyword",
+   "question": "Why does Mayor Larry Vaughan oppose Police Chief Martin Brody's plan to close the beaches in Amity?",
+   "overlap": 0.833
+  },
+  {
+   "id": "58d2ada5c3a368127c000de2-2:paraphrase",
+   "chunk_id": "58d2ada5c3a368127c000de2-2",
+   "tmdb_id": 578,
+   "title": "Jaws",
+   "text_sha1": "1abc64b2ccfbd5a2ddf3c170eedeb24ef26c579a",
+   "style": "paraphrase",
+   "question": "What motivates the local leader to stop the law enforcement officer from shutting down the swimming areas?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6450bccce942ee0e38bd413c-2:keyword",
+   "chunk_id": "6450bccce942ee0e38bd413c-2",
+   "tmdb_id": 7984,
+   "title": "In the Name of the Father",
+   "text_sha1": "1af08ebd926ffaaacd6334f7b6f17a1743def2d5",
+   "style": "keyword",
+   "question": "How does the reviewer describe the impact of prison on Jerry's maturity?",
+   "overlap": 0.167
+  },
+  {
+   "id": "6450bccce942ee0e38bd413c-2:paraphrase",
+   "chunk_id": "6450bccce942ee0e38bd413c-2",
+   "tmdb_id": 7984,
+   "title": "In the Name of the Father",
+   "text_sha1": "1af08ebd926ffaaacd6334f7b6f17a1743def2d5",
+   "style": "paraphrase",
+   "question": "According to the critic, what effect did the incarceration have on the protagonist's personal growth?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5622f00d92514163d5000e97-0:keyword",
+   "chunk_id": "5622f00d92514163d5000e97-0",
+   "tmdb_id": 206487,
+   "title": "Predestination",
+   "text_sha1": "f482ea23b3025b64007508d14665eea07443e52d",
+   "style": "keyword",
+   "question": "Does the reviewer think the film is a competent adaptation of Heinlein's story?",
+   "overlap": 0.429
+  },
+  {
+   "id": "5622f00d92514163d5000e97-0:paraphrase",
+   "chunk_id": "5622f00d92514163d5000e97-0",
+   "tmdb_id": 206487,
+   "title": "Predestination",
+   "text_sha1": "f482ea23b3025b64007508d14665eea07443e52d",
+   "style": "paraphrase",
+   "question": "Is the movie considered a satisfying and effective presentation of the source material?",
+   "overlap": 0.143
+  },
+  {
+   "id": "637557d949756000abe3f51e-5:keyword",
+   "chunk_id": "637557d949756000abe3f51e-5",
+   "tmdb_id": 599,
+   "title": "Sunset Boulevard",
+   "text_sha1": "4cc999e978394a9933bd0d1ca36e324a78273993",
+   "style": "keyword",
+   "question": "How does the reviewer describe the mansion's role as a symbol of the resident's personality?",
+   "overlap": 0.286
+  },
+  {
+   "id": "637557d949756000abe3f51e-5:paraphrase",
+   "chunk_id": "637557d949756000abe3f51e-5",
+   "tmdb_id": 599,
+   "title": "Sunset Boulevard",
+   "text_sha1": "4cc999e978394a9933bd0d1ca36e324a78273993",
+   "style": "paraphrase",
+   "question": "In what way does the estate serve as a representation of the inhabitant's mental state according to the critic?",
+   "overlap": 0.111
+  },
+  {
+   "id": "5e2f2c3f98f1f1000ffd1ab3-2:keyword",
+   "chunk_id": "5e2f2c3f98f1f1000ffd1ab3-2",
+   "tmdb_id": 546554,
+   "title": "Knives Out",
+   "text_sha1": "9c0571a3caaf7aad68500b47ea7bcff7051f493f",
+   "style": "keyword",
+   "question": "Why did the reviewer compare Daniel Craig's performance to Frank Underwood and suggest he pursue comedy?",
+   "overlap": 0.4
+  },
+  {
+   "id": "5e2f2c3f98f1f1000ffd1ab3-2:paraphrase",
+   "chunk_id": "5e2f2c3f98f1f1000ffd1ab3-2",
+   "tmdb_id": 546554,
+   "title": "Knives Out",
+   "text_sha1": "9c0571a3caaf7aad68500b47ea7bcff7051f493f",
+   "style": "paraphrase",
+   "question": "What specific vocal trait of the lead actor surprised the critic, and what career path do they recommend for him based on his delivery?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6a0a1a5ea057c9f5261e7053-2:keyword",
+   "chunk_id": "6a0a1a5ea057c9f5261e7053-2",
+   "tmdb_id": 489,
+   "title": "Good Will Hunting",
+   "text_sha1": "d44cf620000f648117cb4edd9f6b420b39d0d0d1",
+   "style": "keyword",
+   "question": "How does the reviewer describe Robin Williams' departure from his usual manic energy in this role?",
+   "overlap": 0.667
+  },
+  {
+   "id": "6a0a1a5ea057c9f5261e7053-2:paraphrase",
+   "chunk_id": "6a0a1a5ea057c9f5261e7053-2",
+   "tmdb_id": 489,
+   "title": "Good Will Hunting",
+   "text_sha1": "d44cf620000f648117cb4edd9f6b420b39d0d0d1",
+   "style": "paraphrase",
+   "question": "In what way did the actor's portrayal differ from his typical high-energy style according to the critic?",
+   "overlap": 0.1
+  },
+  {
+   "id": "668e9d2949d6aea8e83dcd36-0:keyword",
+   "chunk_id": "668e9d2949d6aea8e83dcd36-0",
+   "tmdb_id": 198663,
+   "title": "The Maze Runner",
+   "text_sha1": "75ad33d1ce4b321a8de881f537e28ca2f4eba6b8",
+   "style": "keyword",
+   "question": "How does the reviewer describe the initial situation of the lads in the stone maze and the role of the girl named Teresa?",
+   "overlap": 0.455
+  },
+  {
+   "id": "668e9d2949d6aea8e83dcd36-0:paraphrase",
+   "chunk_id": "668e9d2949d6aea8e83dcd36-0",
+   "tmdb_id": 198663,
+   "title": "The Maze Runner",
+   "text_sha1": "75ad33d1ce4b321a8de881f537e28ca2f4eba6b8",
+   "style": "paraphrase",
+   "question": "What is the protagonist's memory state upon arrival, and how does the arrival of a female character change the group's understanding of their environment?",
+   "overlap": 0.0
+  },
+  {
+   "id": "652caaaf0cb33516f883da40-3:keyword",
+   "chunk_id": "652caaaf0cb33516f883da40-3",
+   "tmdb_id": 422,
+   "title": "8½",
+   "text_sha1": "f2f263142ff29398cfcce3e76c370e0a057a5e84",
+   "style": "keyword",
+   "question": "Why does the reviewer say the film is good for sleeping despite being a great work of Italian cinema?",
+   "overlap": 0.6
+  },
+  {
+   "id": "652caaaf0cb33516f883da40-3:paraphrase",
+   "chunk_id": "652caaaf0cb33516f883da40-3",
+   "tmdb_id": 422,
+   "title": "8½",
+   "text_sha1": "f2f263142ff29398cfcce3e76c370e0a057a5e84",
+   "style": "paraphrase",
+   "question": "What is the critic's stance on the accessibility of this movie to ordinary viewers?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6391ac5fb9a0bd009ba9cb70-4:keyword",
+   "chunk_id": "6391ac5fb9a0bd009ba9cb70-4",
+   "tmdb_id": 9800,
+   "title": "Philadelphia",
+   "text_sha1": "294f7d081164c66f33fe293159b468d13b2caf0e",
+   "style": "keyword",
+   "question": "How does the reviewer describe Tom Hanks' transition from comedies to serious drama in this movie, and what award did he win for it?",
+   "overlap": 0.364
+  },
+  {
+   "id": "6391ac5fb9a0bd009ba9cb70-4:paraphrase",
+   "chunk_id": "6391ac5fb9a0bd009ba9cb70-4",
+   "tmdb_id": 9800,
+   "title": "Philadelphia",
+   "text_sha1": "294f7d081164c66f33fe293159b468d13b2caf0e",
+   "style": "paraphrase",
+   "question": "In what way did this performance mark a turning point for the lead star's professional trajectory, and what specific accolade did he receive for his portrayal?",
+   "overlap": 0.0
+  },
+  {
+   "id": "59ec9cf992514119fc00e43e-2:keyword",
+   "chunk_id": "59ec9cf992514119fc00e43e-2",
+   "tmdb_id": 370755,
+   "title": "Paterson",
+   "text_sha1": "b6baaf68e9f678c104d88cc912da347c868703c0",
+   "style": "keyword",
+   "question": "What does the reviewer say about the protagonist's profession and how he spends his lunch breaks?",
+   "overlap": 0.429
+  },
+  {
+   "id": "59ec9cf992514119fc00e43e-2:paraphrase",
+   "chunk_id": "59ec9cf992514119fc00e43e-2",
+   "tmdb_id": 370755,
+   "title": "Paterson",
+   "text_sha1": "b6baaf68e9f678c104d88cc912da347c868703c0",
+   "style": "paraphrase",
+   "question": "According to the text, what is the main character's daily job, and what creative activity does he perform during his midday rest?",
+   "overlap": 0.083
+  },
+  {
+   "id": "603bee1b79b3d40056667d41-1:keyword",
+   "chunk_id": "603bee1b79b3d40056667d41-1",
+   "tmdb_id": 581734,
+   "title": "Nomadland",
+   "text_sha1": "d2bf48dffb51ba5b1114bc4b1f13648fd484d66a",
+   "style": "keyword",
+   "question": "Why does the reviewer believe Chloé Zhao's filmmaking style is distinct from typical Hollywood productions?",
+   "overlap": 0.5
+  },
+  {
+   "id": "603bee1b79b3d40056667d41-1:paraphrase",
+   "chunk_id": "603bee1b79b3d40056667d41-1",
+   "tmdb_id": 581734,
+   "title": "Nomadland",
+   "text_sha1": "d2bf48dffb51ba5b1114bc4b1f13648fd484d66a",
+   "style": "paraphrase",
+   "question": "What specific quality of the director's approach to storytelling does the author highlight as being grounded in truth rather than studio conventions?",
+   "overlap": 0.0
+  },
+  {
+   "id": "694e84dfdfb34c48197abbdb-2:keyword",
+   "chunk_id": "694e84dfdfb34c48197abbdb-2",
+   "tmdb_id": 11159,
+   "title": "Secrets & Lies",
+   "text_sha1": "3b53f80b288f3a800e22b023d04571fb1fc3c095",
+   "style": "keyword",
+   "question": "Why did the reviewer dislike the characters played by Blethyn and Baptiste, and what specific traits made them off-putting?",
+   "overlap": 0.4
+  },
+  {
+   "id": "694e84dfdfb34c48197abbdb-2:paraphrase",
+   "chunk_id": "694e84dfdfb34c48197abbdb-2",
+   "tmdb_id": 11159,
+   "title": "Secrets & Lies",
+   "text_sha1": "3b53f80b288f3a800e22b023d04571fb1fc3c095",
+   "style": "paraphrase",
+   "question": "What aspects of the two main figures' behavior caused the critic to feel repelled, and how did the narrative handle the disclosure of the infant's age?",
+   "overlap": 0.0
+  },
+  {
+   "id": "699a65ece622d15634e8f064-2:keyword",
+   "chunk_id": "699a65ece622d15634e8f064-2",
+   "tmdb_id": 1171145,
+   "title": "Crime 101",
+   "text_sha1": "b684ba20166a49c9a8dcfb5d2d5e238f168c87f8",
+   "style": "keyword",
+   "question": "How does the reviewer describe the character development and production values, specifically the cinematography and car chases?",
+   "overlap": 0.7
+  },
+  {
+   "id": "699a65ece622d15634e8f064-2:paraphrase",
+   "chunk_id": "699a65ece622d15634e8f064-2",
+   "tmdb_id": 1171145,
+   "title": "Crime 101",
+   "text_sha1": "b684ba20166a49c9a8dcfb5d2d5e238f168c87f8",
+   "style": "paraphrase",
+   "question": "In what ways does the critic feel the cast's portrayal and the technical execution, particularly the driving sequences, distinguish this picture from similar genre entries?",
+   "overlap": 0.067
+  },
+  {
+   "id": "690ac047c4b5576044d7309f-2:keyword",
+   "chunk_id": "690ac047c4b5576044d7309f-2",
+   "tmdb_id": 4543,
+   "title": "Monty Python's The Meaning of Life",
+   "text_sha1": "cdc64d4a3e058ce8a215342879f2d8d60d5e2a40",
+   "style": "keyword",
+   "question": "Why does the reviewer call the doctor's comment about gender roles a sublime piece of satire?",
+   "overlap": 0.667
+  },
+  {
+   "id": "690ac047c4b5576044d7309f-2:paraphrase",
+   "chunk_id": "690ac047c4b5576044d7309f-2",
+   "tmdb_id": 4543,
+   "title": "Monty Python's The Meaning of Life",
+   "text_sha1": "cdc64d4a3e058ce8a215342879f2d8d60d5e2a40",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the humor found in the physician's response regarding the infant's sex?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5df470644a4bf6001454f63c-8:keyword",
+   "chunk_id": "5df470644a4bf6001454f63c-8",
+   "tmdb_id": 400090,
+   "title": "The Nightingale",
+   "text_sha1": "ca3fad6cf82b755c6196cd02081f98d4d333ecc2",
+   "style": "keyword",
+   "question": "Why does Captain Goodwin decide not to recommend Hawkins for promotion?",
+   "overlap": 0.5
+  },
+  {
+   "id": "5df470644a4bf6001454f63c-8:paraphrase",
+   "chunk_id": "5df470644a4bf6001454f63c-8",
+   "tmdb_id": 400090,
+   "title": "The Nightingale",
+   "text_sha1": "ca3fad6cf82b755c6196cd02081f98d4d333ecc2",
+   "style": "paraphrase",
+   "question": "What specific incident causes the visiting officer to deny the sergeant his desired career advancement?",
+   "overlap": 0.0
+  },
+  {
+   "id": "51429d8219c295563404e583-0:keyword",
+   "chunk_id": "51429d8219c295563404e583-0",
+   "tmdb_id": 49051,
+   "title": "The Hobbit: An Unexpected Journey",
+   "text_sha1": "6ddcdfd7807c64306f8f73d742015852eed95ca0",
+   "style": "keyword",
+   "question": "Does the reviewer think Peter Jackson outdid himself with this film despite the differences from the book?",
+   "overlap": 0.5
+  },
+  {
+   "id": "51429d8219c295563404e583-0:paraphrase",
+   "chunk_id": "51429d8219c295563404e583-0",
+   "tmdb_id": 49051,
+   "title": "The Hobbit: An Unexpected Journey",
+   "text_sha1": "6ddcdfd7807c64306f8f73d742015852eed95ca0",
+   "style": "paraphrase",
+   "question": "Did the critic feel the director surpassed his previous work even though the narrative deviated from the source material?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5b8630cb92514149f30066c8-3:keyword",
+   "chunk_id": "5b8630cb92514149f30066c8-3",
+   "tmdb_id": 1574,
+   "title": "Chicago",
+   "text_sha1": "7295f6ff3e181b6fef5dc8ec64f0b4a02672a9be",
+   "style": "keyword",
+   "question": "Why does Roxie fire Billy and then take him back before the trial?",
+   "overlap": 0.714
+  },
+  {
+   "id": "5b8630cb92514149f30066c8-3:paraphrase",
+   "chunk_id": "5b8630cb92514149f30066c8-3",
+   "tmdb_id": 1574,
+   "title": "Chicago",
+   "text_sha1": "7295f6ff3e181b6fef5dc8ec64f0b4a02672a9be",
+   "style": "paraphrase",
+   "question": "What causes the female lead to dismiss her lawyer and subsequently rehire him?",
+   "overlap": 0.0
+  },
+  {
+   "id": "66579077fee66effb5e4ea07-0:keyword",
+   "chunk_id": "66579077fee66effb5e4ea07-0",
+   "tmdb_id": 68721,
+   "title": "Iron Man 3",
+   "text_sha1": "505fadc52cba1aa2fd2d91af2788b3e817200f1b",
+   "style": "keyword",
+   "question": "Why does the reviewer find the Mandarin's final reveal disappointing compared to the hype?",
+   "overlap": 0.125
+  },
+  {
+   "id": "66579077fee66effb5e4ea07-0:paraphrase",
+   "chunk_id": "66579077fee66effb5e4ea07-0",
+   "tmdb_id": 68721,
+   "title": "Iron Man 3",
+   "text_sha1": "505fadc52cba1aa2fd2d91af2788b3e817200f1b",
+   "style": "paraphrase",
+   "question": "What is the critic's reaction to the true identity of the main antagonist being exposed?",
+   "overlap": 0.0
+  },
+  {
+   "id": "67f35e3a854b0538cfd9271b-2:keyword",
+   "chunk_id": "67f35e3a854b0538cfd9271b-2",
+   "tmdb_id": 507089,
+   "title": "Five Nights at Freddy's",
+   "text_sha1": "c39c5b1ef91e2ecacc052dfcb79cb1d33276b95a",
+   "style": "keyword",
+   "question": "Did the reviewer find the new security guard's personal issues added emotional depth to the story?",
+   "overlap": 0.545
+  },
+  {
+   "id": "67f35e3a854b0538cfd9271b-2:paraphrase",
+   "chunk_id": "67f35e3a854b0538cfd9271b-2",
+   "tmdb_id": 507089,
+   "title": "Five Nights at Freddy's",
+   "text_sha1": "c39c5b1ef91e2ecacc052dfcb79cb1d33276b95a",
+   "style": "paraphrase",
+   "question": "Did the critic feel that the protagonist's private struggles gave the narrative a genuine human quality beyond just startling moments?",
+   "overlap": 0.077
+  },
+  {
+   "id": "60349bc3d7f465003e70f2af-2:keyword",
+   "chunk_id": "60349bc3d7f465003e70f2af-2",
+   "tmdb_id": 996,
+   "title": "Double Indemnity",
+   "text_sha1": "9d75c866b6f5c4720dee478e6ed68b32937d8a6f",
+   "style": "keyword",
+   "question": "How many Academy Awards was the film nominated for, and did it win any?",
+   "overlap": 0.667
+  },
+  {
+   "id": "60349bc3d7f465003e70f2af-2:paraphrase",
+   "chunk_id": "60349bc3d7f465003e70f2af-2",
+   "tmdb_id": 996,
+   "title": "Double Indemnity",
+   "text_sha1": "9d75c866b6f5c4720dee478e6ed68b32937d8a6f",
+   "style": "paraphrase",
+   "question": "What was the count of Oscar nominations received by this production, and did it secure any victories?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5f7cde8001e4d10036f482e4-3:keyword",
+   "chunk_id": "5f7cde8001e4d10036f482e4-3",
+   "tmdb_id": 600,
+   "title": "Full Metal Jacket",
+   "text_sha1": "c9f761961be3fe69e4685fa88b72594ef71cf81c",
+   "style": "keyword",
+   "question": "Why does the reviewer criticize R. Lee Ermey's performance as Joker and the clumsy narration segment?",
+   "overlap": 0.444
+  },
+  {
+   "id": "5f7cde8001e4d10036f482e4-3:paraphrase",
+   "chunk_id": "5f7cde8001e4d10036f482e4-3",
+   "tmdb_id": 600,
+   "title": "Full Metal Jacket",
+   "text_sha1": "c9f761961be3fe69e4685fa88b72594ef71cf81c",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the lead actor's ability to support the movie and the quality of the voiceover sections?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6674e96726bb445d1492e645-1:keyword",
+   "chunk_id": "6674e96726bb445d1492e645-1",
+   "tmdb_id": 594,
+   "title": "The Terminal",
+   "text_sha1": "7e6f77d8123a1fda724149cefcdf265d4f1e2fb7",
+   "style": "keyword",
+   "question": "How does the reviewer describe Viktor's reaction to being stuck in bureaucratic limbo at JFK Airport?",
+   "overlap": 0.556
+  },
+  {
+   "id": "6674e96726bb445d1492e645-1:paraphrase",
+   "chunk_id": "6674e96726bb445d1492e645-1",
+   "tmdb_id": 594,
+   "title": "The Terminal",
+   "text_sha1": "7e6f77d8123a1fda724149cefcdf265d4f1e2fb7",
+   "style": "paraphrase",
+   "question": "In what way does the critic characterize the protagonist's response to his sudden displacement and uncertain future?",
+   "overlap": 0.111
+  },
+  {
+   "id": "5ecbf01ebb070d0020e7f2b7-1:keyword",
+   "chunk_id": "5ecbf01ebb070d0020e7f2b7-1",
+   "tmdb_id": 110415,
+   "title": "Snowpiercer",
+   "text_sha1": "4c9957ee8fa5f462289e752f8e997a45e039529b",
+   "style": "keyword",
+   "question": "How does the reviewer describe the complexity of the dialogue-driven twists and the logical questions raised by the script?",
+   "overlap": 0.4
+  },
+  {
+   "id": "5ecbf01ebb070d0020e7f2b7-1:paraphrase",
+   "chunk_id": "5ecbf01ebb070d0020e7f2b7-1",
+   "tmdb_id": 110415,
+   "title": "Snowpiercer",
+   "text_sha1": "4c9957ee8fa5f462289e752f8e997a45e039529b",
+   "style": "paraphrase",
+   "question": "In what way does the critic view the director's narrative structure regarding its intricate layers and the plausibility of the story's events?",
+   "overlap": 0.0
+  },
+  {
+   "id": "67515679516edeab299925d8-3:keyword",
+   "chunk_id": "67515679516edeab299925d8-3",
+   "tmdb_id": 933260,
+   "title": "The Substance",
+   "text_sha1": "3f4bc9f0f0effc6dd330fb91e79a5b413725cf4d",
+   "style": "keyword",
+   "question": "Does the reviewer think the film is too over the top in its second half?",
+   "overlap": 0.333
+  },
+  {
+   "id": "67515679516edeab299925d8-3:paraphrase",
+   "chunk_id": "67515679516edeab299925d8-3",
+   "tmdb_id": 933260,
+   "title": "The Substance",
+   "text_sha1": "3f4bc9f0f0effc6dd330fb91e79a5b413725cf4d",
+   "style": "paraphrase",
+   "question": "Is the movie considered flawless by the critic, or are there moments where it feels excessive?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6a5bceff642a3c03bb853824-1:keyword",
+   "chunk_id": "6a5bceff642a3c03bb853824-1",
+   "tmdb_id": 1084736,
+   "title": "The Count of Monte Cristo",
+   "text_sha1": "26096a2da4f83e56e02396ca35e71524737fa7a5",
+   "style": "keyword",
+   "question": "What does the reviewer say about the costuming and production design of this version?",
+   "overlap": 0.667
+  },
+  {
+   "id": "6a5bceff642a3c03bb853824-1:paraphrase",
+   "chunk_id": "6a5bceff642a3c03bb853824-1",
+   "tmdb_id": 1084736,
+   "title": "The Count of Monte Cristo",
+   "text_sha1": "26096a2da4f83e56e02396ca35e71524737fa7a5",
+   "style": "paraphrase",
+   "question": "How does the critic describe the visual quality and set construction of the movie?",
+   "overlap": 0.0
+  },
+  {
+   "id": "64ca446385b1050139aa5cf1-0:keyword",
+   "chunk_id": "64ca446385b1050139aa5cf1-0",
+   "tmdb_id": 614930,
+   "title": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+   "text_sha1": "32e3911ad466b6c06a4fcda87627f4473af6e4a3",
+   "style": "keyword",
+   "question": "How does the reviewer describe the balance between modernizing the franchise and staying true to the core characters?",
+   "overlap": 0.4
+  },
+  {
+   "id": "64ca446385b1050139aa5cf1-0:paraphrase",
+   "chunk_id": "64ca446385b1050139aa5cf1-0",
+   "tmdb_id": 614930,
+   "title": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+   "text_sha1": "32e3911ad466b6c06a4fcda87627f4473af6e4a3",
+   "style": "paraphrase",
+   "question": "In what way does the critic say the creators handled the transition from live-action to animated style while preserving the original essence of the story?",
+   "overlap": 0.2
+  },
+  {
+   "id": "58bcdfbc925141607304705f-4:keyword",
+   "chunk_id": "58bcdfbc925141607304705f-4",
+   "tmdb_id": 419430,
+   "title": "Get Out",
+   "text_sha1": "edb4c218ba52ecbbed2f36d3436bbc4186b03cb0",
+   "style": "keyword",
+   "question": "Did the reviewer expect the movie to be a joke or satire rather than a straight-up horror film?",
+   "overlap": 0.667
+  },
+  {
+   "id": "58bcdfbc925141607304705f-4:paraphrase",
+   "chunk_id": "58bcdfbc925141607304705f-4",
+   "tmdb_id": 419430,
+   "title": "Get Out",
+   "text_sha1": "edb4c218ba52ecbbed2f36d3436bbc4186b03cb0",
+   "style": "paraphrase",
+   "question": "Did the critic anticipate the picture would be comedic instead of a serious scary story?",
+   "overlap": 0.0
+  },
+  {
+   "id": "645645cbdaf57c01703d105f-0:keyword",
+   "chunk_id": "645645cbdaf57c01703d105f-0",
+   "tmdb_id": 768362,
+   "title": "Missing",
+   "text_sha1": "87e74d31d8a24279c838d09f2f03d72edf3fe95a",
+   "style": "keyword",
+   "question": "Does the reviewer think a sequel would ruin the charm of the film?",
+   "overlap": 0.5
+  },
+  {
+   "id": "645645cbdaf57c01703d105f-0:paraphrase",
+   "chunk_id": "645645cbdaf57c01703d105f-0",
+   "tmdb_id": 768362,
+   "title": "Missing",
+   "text_sha1": "87e74d31d8a24279c838d09f2f03d72edf3fe95a",
+   "style": "paraphrase",
+   "question": "Would a follow-up installment damage the appeal of the story according to the critic?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6561da3c7dfda6592ee5aa7a-0:keyword",
+   "chunk_id": "6561da3c7dfda6592ee5aa7a-0",
+   "tmdb_id": 695721,
+   "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+   "text_sha1": "2a77a4d4865c381070289178a63f42e455720950",
+   "style": "keyword",
+   "question": "Why does the reviewer describe the third act as compelling despite it not being fully fleshed out, and what specific aspect of Coriolanus Snow's story does it highlight?",
+   "overlap": 0.357
+  },
+  {
+   "id": "6561da3c7dfda6592ee5aa7a-0:paraphrase",
+   "chunk_id": "6561da3c7dfda6592ee5aa7a-0",
+   "tmdb_id": 695721,
+   "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+   "text_sha1": "2a77a4d4865c381070289178a63f42e455720950",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the final section of the narrative, and how does it contribute to the portrayal of the antagonist's background?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5f611f25b84f940037eea519-7:keyword",
+   "chunk_id": "5f611f25b84f940037eea519-7",
+   "tmdb_id": 499932,
+   "title": "The Devil All the Time",
+   "text_sha1": "9b21336b9ff1b56a37054c7ad06eac2304b6d373",
+   "style": "keyword",
+   "question": "How does the reviewer describe the impact of the realistic depiction of religious manipulation on the viewing experience?",
+   "overlap": 0.444
+  },
+  {
+   "id": "5f611f25b84f940037eea519-7:paraphrase",
+   "chunk_id": "5f611f25b84f940037eea519-7",
+   "tmdb_id": 499932,
+   "title": "The Devil All the Time",
+   "text_sha1": "9b21336b9ff1b56a37054c7ad06eac2304b6d373",
+   "style": "paraphrase",
+   "question": "In what way does the critic feel the authentic portrayal of faith-driven choices affects the audience's engagement with the story?",
+   "overlap": 0.167
+  },
+  {
+   "id": "5a46240e9251411fab0942d8-0:keyword",
+   "chunk_id": "5a46240e9251411fab0942d8-0",
+   "tmdb_id": 391713,
+   "title": "Lady Bird",
+   "text_sha1": "60dcc85d237bffc0157c87dc32a0f0e7248b012b",
+   "style": "keyword",
+   "question": "Why did the reviewer dislike Greta Gerwig's directorial debut despite enjoying Edge of Seventeen?",
+   "overlap": 0.6
+  },
+  {
+   "id": "5a46240e9251411fab0942d8-0:paraphrase",
+   "chunk_id": "5a46240e9251411fab0942d8-0",
+   "tmdb_id": 391713,
+   "title": "Lady Bird",
+   "text_sha1": "60dcc85d237bffc0157c87dc32a0f0e7248b012b",
+   "style": "paraphrase",
+   "question": "What specific comparison led the critic to conclude their negative reaction to the movie was incorrect?",
+   "overlap": 0.111
+  },
+  {
+   "id": "5851a7319251411a4601986c-1:keyword",
+   "chunk_id": "5851a7319251411a4601986c-1",
+   "tmdb_id": 293670,
+   "title": "The Wailing",
+   "text_sha1": "5f0ce546fb46edfacf974e462230135df3172df7",
+   "style": "keyword",
+   "question": "How does the reviewer describe the tone of the opening and the lead cop's attitude toward the supernatural?",
+   "overlap": 0.333
+  },
+  {
+   "id": "5851a7319251411a4601986c-1:paraphrase",
+   "chunk_id": "5851a7319251411a4601986c-1",
+   "tmdb_id": 293670,
+   "title": "The Wailing",
+   "text_sha1": "5f0ce546fb46edfacf974e462230135df3172df7",
+   "style": "paraphrase",
+   "question": "What is the critic's take on the initial comedic style and the protagonist's skepticism regarding paranormal events?",
+   "overlap": 0.1
+  },
+  {
+   "id": "643a24e8091e6204a55df21c-0:keyword",
+   "chunk_id": "643a24e8091e6204a55df21c-0",
+   "tmdb_id": 49046,
+   "title": "All Quiet on the Western Front",
+   "text_sha1": "92e4b8cff220b27b7dae79f7cec95451754239c6",
+   "style": "keyword",
+   "question": "Why does the reviewer say this movie is different from any other movie?",
+   "overlap": 0.5
+  },
+  {
+   "id": "643a24e8091e6204a55df21c-0:paraphrase",
+   "chunk_id": "643a24e8091e6204a55df21c-0",
+   "tmdb_id": 49046,
+   "title": "All Quiet on the Western Front",
+   "text_sha1": "92e4b8cff220b27b7dae79f7cec95451754239c6",
+   "style": "paraphrase",
+   "question": "What specific quality makes this picture stand out from all other productions for the critic?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5c842588c3a3684e9ddb0434-0:keyword",
+   "chunk_id": "5c842588c3a3684e9ddb0434-0",
+   "tmdb_id": 284053,
+   "title": "Thor: Ragnarok",
+   "text_sha1": "18aade86310c972942974e1142b8f84fe2bac4d5",
+   "style": "keyword",
+   "question": "How does the reviewer describe the balance between the film's dark themes and its lighthearted tone?",
+   "overlap": 0.111
+  },
+  {
+   "id": "5c842588c3a3684e9ddb0434-0:paraphrase",
+   "chunk_id": "5c842588c3a3684e9ddb0434-0",
+   "tmdb_id": 284053,
+   "title": "Thor: Ragnarok",
+   "text_sha1": "18aade86310c972942974e1142b8f84fe2bac4d5",
+   "style": "paraphrase",
+   "question": "In what way does the critic claim the movie combines serious destruction with a playful atmosphere?",
+   "overlap": 0.222
+  },
+  {
+   "id": "5a820bf4925141167b005207-0:keyword",
+   "chunk_id": "5a820bf4925141167b005207-0",
+   "tmdb_id": 764,
+   "title": "The Evil Dead",
+   "text_sha1": "0f8361ccbd287236c3beb4d0a695412b24c54704",
+   "style": "keyword",
+   "question": "What specific item do the Michigan State students find in the cabin that causes the demons to appear?",
+   "overlap": 0.5
+  },
+  {
+   "id": "5a820bf4925141167b005207-0:paraphrase",
+   "chunk_id": "5a820bf4925141167b005207-0",
+   "tmdb_id": 764,
+   "title": "The Evil Dead",
+   "text_sha1": "0f8361ccbd287236c3beb4d0a695412b24c54704",
+   "style": "paraphrase",
+   "question": "Which object discovered by the group of college travelers triggers the supernatural outbreak in the forest?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5ab3ec549251417af600bbdb-0:keyword",
+   "chunk_id": "5ab3ec549251417af600bbdb-0",
+   "tmdb_id": 395834,
+   "title": "Wind River",
+   "text_sha1": "3e3253b3c151c28ea0cccdebcb9307d48e75bb53",
+   "style": "keyword",
+   "question": "Does the reviewer think the lack of shocking twists or complicated plots makes the movie less enjoyable?",
+   "overlap": 0.364
+  },
+  {
+   "id": "5ab3ec549251417af600bbdb-0:paraphrase",
+   "chunk_id": "5ab3ec549251417af600bbdb-0",
+   "tmdb_id": 395834,
+   "title": "Wind River",
+   "text_sha1": "3e3253b3c151c28ea0cccdebcb9307d48e75bb53",
+   "style": "paraphrase",
+   "question": "Is the critic bothered by the absence of unexpected plot turns or a startling conclusion in this mystery?",
+   "overlap": 0.0
+  },
+  {
+   "id": "65224768c50ad2012c1d82ae-0:keyword",
+   "chunk_id": "65224768c50ad2012c1d82ae-0",
+   "tmdb_id": 930564,
+   "title": "Saltburn",
+   "text_sha1": "2b6aaa2663e1cca74351db496581ef0380af051d",
+   "style": "keyword",
+   "question": "Did the reviewer expect the story of Ollie and Felix to be a hybrid of 'Another Country' and 'Brideshead Revisited'?",
+   "overlap": 0.8
+  },
+  {
+   "id": "65224768c50ad2012c1d82ae-0:paraphrase",
+   "chunk_id": "65224768c50ad2012c1d82ae-0",
+   "tmdb_id": 930564,
+   "title": "Saltburn",
+   "text_sha1": "2b6aaa2663e1cca74351db496581ef0380af051d",
+   "style": "paraphrase",
+   "question": "What specific literary or cinematic works did the critic anticipate the narrative between the two male leads would resemble?",
+   "overlap": 0.083
+  },
+  {
+   "id": "5e2ba36d688cd00015c80315-16:keyword",
+   "chunk_id": "5e2ba36d688cd00015c80315-16",
+   "tmdb_id": 473033,
+   "title": "Uncut Gems",
+   "text_sha1": "ea14cb33a8e9a2ec73945e0a01aa62646a16a98a",
+   "style": "keyword",
+   "question": "How does the reviewer describe the emotional nuance in Fox's performance compared to a typical bimbo-type role?",
+   "overlap": 0.455
+  },
+  {
+   "id": "5e2ba36d688cd00015c80315-16:paraphrase",
+   "chunk_id": "5e2ba36d688cd00015c80315-16",
+   "tmdb_id": 473033,
+   "title": "Uncut Gems",
+   "text_sha1": "ea14cb33a8e9a2ec73945e0a01aa62646a16a98a",
+   "style": "paraphrase",
+   "question": "In what way did the newcomer's portrayal of the stereotypical character avoid being predictable?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6404ba2067dcc900826e98ee-0:keyword",
+   "chunk_id": "6404ba2067dcc900826e98ee-0",
+   "tmdb_id": 677179,
+   "title": "Creed III",
+   "text_sha1": "b2a5adbee879d4dc06e42b9ddac5a37b35a0a228",
+   "style": "keyword",
+   "question": "Why does Damian Anderson believe he is entitled to a title shot against the current champion?",
+   "overlap": 0.778
+  },
+  {
+   "id": "6404ba2067dcc900826e98ee-0:paraphrase",
+   "chunk_id": "6404ba2067dcc900826e98ee-0",
+   "tmdb_id": 677179,
+   "title": "Creed III",
+   "text_sha1": "b2a5adbee879d4dc06e42b9ddac5a37b35a0a228",
+   "style": "paraphrase",
+   "question": "What is the basis for the former friend's claim that he deserves a chance to compete for the top spot?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5cfad9c10e0a2606a2c9ee40-1:keyword",
+   "chunk_id": "5cfad9c10e0a2606a2c9ee40-1",
+   "tmdb_id": 369972,
+   "title": "First Man",
+   "text_sha1": "bfe93a450b825091fcafca0d30e4327e9f1f9f54",
+   "style": "keyword",
+   "question": "Why does the reviewer say emotional connection is essential for storytelling that focuses on internal struggles rather than external events?",
+   "overlap": 0.417
+  },
+  {
+   "id": "5cfad9c10e0a2606a2c9ee40-1:paraphrase",
+   "chunk_id": "5cfad9c10e0a2606a2c9ee40-1",
+   "tmdb_id": 369972,
+   "title": "First Man",
+   "text_sha1": "bfe93a450b825091fcafca0d30e4327e9f1f9f54",
+   "style": "paraphrase",
+   "question": "What condition must be met for a narrative centered on a character's inner life to be effective, according to the critic?",
+   "overlap": 0.091
+  },
+  {
+   "id": "6a57bb188acab94fa30511d1-1:keyword",
+   "chunk_id": "6a57bb188acab94fa30511d1-1",
+   "tmdb_id": 1368337,
+   "title": "The Odyssey",
+   "text_sha1": "3d174f0d9c25d142140db6f1c789d93b87cf9e44",
+   "style": "keyword",
+   "question": "How does the reviewer describe the film's ending in contrast to its maximalist scale, and who leads the ensemble cast?",
+   "overlap": 0.3
+  },
+  {
+   "id": "6a57bb188acab94fa30511d1-1:paraphrase",
+   "chunk_id": "6a57bb188acab94fa30511d1-1",
+   "tmdb_id": 1368337,
+   "title": "The Odyssey",
+   "text_sha1": "3d174f0d9c25d142140db6f1c789d93b87cf9e44",
+   "style": "paraphrase",
+   "question": "In what way does the conclusion of the movie differ from its broad scope, and which actor is highlighted as the primary star?",
+   "overlap": 0.2
+  },
+  {
+   "id": "68f90c682bade3446c8058d3-1:keyword",
+   "chunk_id": "68f90c682bade3446c8058d3-1",
+   "tmdb_id": 1208348,
+   "title": "Rental Family",
+   "text_sha1": "acb38ac2c14e2afc39aa91792351a74756269572",
+   "style": "keyword",
+   "question": "Why did Brendan Fraser's character move to Japan, and how does he feel about impersonating people?",
+   "overlap": 0.25
+  },
+  {
+   "id": "68f90c682bade3446c8058d3-1:paraphrase",
+   "chunk_id": "68f90c682bade3446c8058d3-1",
+   "tmdb_id": 1208348,
+   "title": "Rental Family",
+   "text_sha1": "acb38ac2c14e2afc39aa91792351a74756269572",
+   "style": "paraphrase",
+   "question": "What was the original reason the lead performer relocated to the Asian country, and what is his attitude toward mimicking others?",
+   "overlap": 0.0
+  },
+  {
+   "id": "683493b442e8a4d2df2b76cc-0:keyword",
+   "chunk_id": "683493b442e8a4d2df2b76cc-0",
+   "tmdb_id": 976893,
+   "title": "Perfect Days",
+   "text_sha1": "7f206817a7ee1b331da8cd4c86d7509111692339",
+   "style": "keyword",
+   "question": "Does the reviewer suggest watching the film alone or with friends, and what is the main character's profession?",
+   "overlap": 0.333
+  },
+  {
+   "id": "683493b442e8a4d2df2b76cc-0:paraphrase",
+   "chunk_id": "683493b442e8a4d2df2b76cc-0",
+   "tmdb_id": 976893,
+   "title": "Perfect Days",
+   "text_sha1": "7f206817a7ee1b331da8cd4c86d7509111692339",
+   "style": "paraphrase",
+   "question": "Should one view this picture in solitude or in a group, and what is the occupation of the protagonist?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6a3e810695c50c9f56e98bef-0:keyword",
+   "chunk_id": "6a3e810695c50c9f56e98bef-0",
+   "tmdb_id": 1301421,
+   "title": "The Sheep Detectives",
+   "text_sha1": "378889f9daf53f6dac912c17a10cca0ee2fdcd4e",
+   "style": "keyword",
+   "question": "Which novel is the film based on, and how does it reimagine the mystery genre?",
+   "overlap": 0.833
+  },
+  {
+   "id": "6a3e810695c50c9f56e98bef-0:paraphrase",
+   "chunk_id": "6a3e810695c50c9f56e98bef-0",
+   "tmdb_id": 1301421,
+   "title": "The Sheep Detectives",
+   "text_sha1": "378889f9daf53f6dac912c17a10cca0ee2fdcd4e",
+   "style": "paraphrase",
+   "question": "What is the source material for this movie, and what kind of characters are tasked with uncovering the crime?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6309c7f4dcb6a3007bb3972c-4:keyword",
+   "chunk_id": "6309c7f4dcb6a3007bb3972c-4",
+   "tmdb_id": 23168,
+   "title": "The Town",
+   "text_sha1": "d066245b05eedb5a0fa4b167f87e0355614adc6f",
+   "style": "keyword",
+   "question": "How does the reviewer describe the quality of the action scenes and the cinematography?",
+   "overlap": 0.667
+  },
+  {
+   "id": "6309c7f4dcb6a3007bb3972c-4:paraphrase",
+   "chunk_id": "6309c7f4dcb6a3007bb3972c-4",
+   "tmdb_id": 23168,
+   "title": "The Town",
+   "text_sha1": "d066245b05eedb5a0fa4b167f87e0355614adc6f",
+   "style": "paraphrase",
+   "question": "What is the critic's assessment of the visual spectacle and the musical score?",
+   "overlap": 0.167
+  },
+  {
+   "id": "5d31b1802f8d095259d6d5b8-2:keyword",
+   "chunk_id": "5d31b1802f8d095259d6d5b8-2",
+   "tmdb_id": 472451,
+   "title": "Boy Erased",
+   "text_sha1": "f53d4f9a5048444e3f107fdac22d06ecf074ff67",
+   "style": "keyword",
+   "question": "Why does the reviewer think it is churlish to criticize the formal aspects of the film?",
+   "overlap": 0.571
+  },
+  {
+   "id": "5d31b1802f8d095259d6d5b8-2:paraphrase",
+   "chunk_id": "5d31b1802f8d095259d6d5b8-2",
+   "tmdb_id": 472451,
+   "title": "Boy Erased",
+   "text_sha1": "f53d4f9a5048444e3f107fdac22d06ecf074ff67",
+   "style": "paraphrase",
+   "question": "What is the critic's stance on judging the technical execution of this production?",
+   "overlap": 0.0
+  },
+  {
+   "id": "66d4d8759b36331262459365-2:keyword",
+   "chunk_id": "66d4d8759b36331262459365-2",
+   "tmdb_id": 12230,
+   "title": "One Hundred and One Dalmatians",
+   "text_sha1": "b36887096ac49c2fc8b7372cc50bc2c02fe0a0a6",
+   "style": "keyword",
+   "question": "What does the reviewer say about the plot holes in the movies and the focus of the sequel featuring Patch?",
+   "overlap": 0.444
+  },
+  {
+   "id": "66d4d8759b36331262459365-2:paraphrase",
+   "chunk_id": "66d4d8759b36331262459365-2",
+   "tmdb_id": 12230,
+   "title": "One Hundred and One Dalmatians",
+   "text_sha1": "b36887096ac49c2fc8b7372cc50bc2c02fe0a0a6",
+   "style": "paraphrase",
+   "question": "Does the critic think the narrative flaws ruin the enjoyment of the theatrical releases, and what is the main setting for the puppy's journey in the follow-up production?",
+   "overlap": 0.0
+  },
+  {
+   "id": "63bcc59cae6f093cb9df2a99-1:keyword",
+   "chunk_id": "63bcc59cae6f093cb9df2a99-1",
+   "tmdb_id": 899112,
+   "title": "Violent Night",
+   "text_sha1": "e51af27f936ed8f953002f9a13c00db08af002d2",
+   "style": "keyword",
+   "question": "How does the reviewer describe the tone of the violence and the writing of the characters compared to other 2022 films?",
+   "overlap": 0.25
+  },
+  {
+   "id": "63bcc59cae6f093cb9df2a99-1:paraphrase",
+   "chunk_id": "63bcc59cae6f093cb9df2a99-1",
+   "tmdb_id": 899112,
+   "title": "Violent Night",
+   "text_sha1": "e51af27f936ed8f953002f9a13c00db08af002d2",
+   "style": "paraphrase",
+   "question": "In what way does the critic feel this production stands out from its contemporaries regarding action sequences and individual personalities?",
+   "overlap": 0.091
+  },
+  {
+   "id": "6019c63aa76ac5003d53ad94-1:keyword",
+   "chunk_id": "6019c63aa76ac5003d53ad94-1",
+   "tmdb_id": 583406,
+   "title": "Judas and the Black Messiah",
+   "text_sha1": "6ae47661c1a2ff5e296d31c44e2e00d3801cd3e3",
+   "style": "keyword",
+   "question": "How does the review describe the impact of police and Federal actions on the community in Hampton following the deaths of Malcolm X and Dr. Martin Luther King?",
+   "overlap": 0.643
+  },
+  {
+   "id": "6019c63aa76ac5003d53ad94-1:paraphrase",
+   "chunk_id": "6019c63aa76ac5003d53ad94-1",
+   "tmdb_id": 583406,
+   "title": "Judas and the Black Messiah",
+   "text_sha1": "6ae47661c1a2ff5e296d31c44e2e00d3801cd3e3",
+   "style": "paraphrase",
+   "question": "What is the reviewer's view on how law enforcement measures affected the residents of the town after the assassinations of the two civil rights leaders?",
+   "overlap": 0.0
+  },
+  {
+   "id": "698e418832b1cbdb1409f451-4:keyword",
+   "chunk_id": "698e418832b1cbdb1409f451-4",
+   "tmdb_id": 334,
+   "title": "Magnolia",
+   "text_sha1": "e470da0aeaedc7bd50994dec2c83acf4ab74bc57",
+   "style": "keyword",
+   "question": "Why does the reviewer consider the 'Wise Up' sequence structurally audacious and essential to the film's unity?",
+   "overlap": 0.3
+  },
+  {
+   "id": "698e418832b1cbdb1409f451-4:paraphrase",
+   "chunk_id": "698e418832b1cbdb1409f451-4",
+   "tmdb_id": 334,
+   "title": "Magnolia",
+   "text_sha1": "e470da0aeaedc7bd50994dec2c83acf4ab74bc57",
+   "style": "paraphrase",
+   "question": "In what way does the musical interlude serve as a pivotal moment that binds the separate character arcs together according to the critic?",
+   "overlap": 0.154
+  },
+  {
+   "id": "5db9b567d2c0c1001b1abc7b-7:keyword",
+   "chunk_id": "5db9b567d2c0c1001b1abc7b-7",
+   "tmdb_id": 694,
+   "title": "The Shining",
+   "text_sha1": "e4415924c813ecc4d4c07a6ead4293bf8fec9b61",
+   "style": "keyword",
+   "question": "Why does the reviewer prefer the clever exposition and visual clues over the famous key moments?",
+   "overlap": 0.667
+  },
+  {
+   "id": "5db9b567d2c0c1001b1abc7b-7:paraphrase",
+   "chunk_id": "5db9b567d2c0c1001b1abc7b-7",
+   "tmdb_id": 694,
+   "title": "The Shining",
+   "text_sha1": "e4415924c813ecc4d4c07a6ead4293bf8fec9b61",
+   "style": "paraphrase",
+   "question": "What is the critic's view on how background details are conveyed to the audience compared to the memorable highlights?",
+   "overlap": 0.0
+  },
+  {
+   "id": "69db296e962001ba82c7354d-0:keyword",
+   "chunk_id": "69db296e962001ba82c7354d-0",
+   "tmdb_id": 1087192,
+   "title": "How to Train Your Dragon",
+   "text_sha1": "d3e78c83c701383e6b9542182816c2d94e20b3a0",
+   "style": "keyword",
+   "question": "How does the reviewer describe the evolution of the bond between Hiccup and Toothless?",
+   "overlap": 0.571
+  },
+  {
+   "id": "69db296e962001ba82c7354d-0:paraphrase",
+   "chunk_id": "69db296e962001ba82c7354d-0",
+   "tmdb_id": 1087192,
+   "title": "How to Train Your Dragon",
+   "text_sha1": "d3e78c83c701383e6b9542182816c2d94e20b3a0",
+   "style": "paraphrase",
+   "question": "In what way does the critic say the relationship between the main characters changes over time?",
+   "overlap": 0.111
+  },
+  {
+   "id": "6473be65be2d490133a4973a-3:keyword",
+   "chunk_id": "6473be65be2d490133a4973a-3",
+   "tmdb_id": 466420,
+   "title": "Killers of the Flower Moon",
+   "text_sha1": "59f8d5c5070b02e317e57c5c6f24843f28883c88",
+   "style": "keyword",
+   "question": "Why did the reviewer find Jesse Plemons' performance as Tom White uninteresting compared to De Niro?",
+   "overlap": 0.5
+  },
+  {
+   "id": "6473be65be2d490133a4973a-3:paraphrase",
+   "chunk_id": "6473be65be2d490133a4973a-3",
+   "tmdb_id": 466420,
+   "title": "Killers of the Flower Moon",
+   "text_sha1": "59f8d5c5070b02e317e57c5c6f24843f28883c88",
+   "style": "paraphrase",
+   "question": "What was the critic's opinion on the lead investigator's portrayal, and why did they fail to recall the character's name?",
+   "overlap": 0.111
+  },
+  {
+   "id": "5e1a776f1d820f0017268f7b-10:keyword",
+   "chunk_id": "5e1a776f1d820f0017268f7b-10",
+   "tmdb_id": 486898,
+   "title": "Long Day's Journey Into Night",
+   "text_sha1": "81e03e534b19e60ae792f102a580057517846739",
+   "style": "keyword",
+   "question": "Why does the reviewer argue that the 3D and single-shot format is essential for conveying the illogical texture of the dream sequence?",
+   "overlap": 0.545
+  },
+  {
+   "id": "5e1a776f1d820f0017268f7b-10:paraphrase",
+   "chunk_id": "5e1a776f1d820f0017268f7b-10",
+   "tmdb_id": 486898,
+   "title": "Long Day's Journey Into Night",
+   "text_sha1": "81e03e534b19e60ae792f102a580057517846739",
+   "style": "paraphrase",
+   "question": "In what way does the critic claim the specific visual technique mirrors the stylistic choices in Joyce's work to maintain the integrity of the subconscious experience?",
+   "overlap": 0.133
+  },
+  {
+   "id": "69884a8e508247de018c8e3a-2:keyword",
+   "chunk_id": "69884a8e508247de018c8e3a-2",
+   "tmdb_id": 1368166,
+   "title": "The Housemaid",
+   "text_sha1": "809ad4f1b259bcd52c2b48f464f46bdf66ce6c82",
+   "style": "keyword",
+   "question": "Why does the reviewer think Sweeney's portrayal of Millie feels downplayed, and how does this choice fit the character's situation?",
+   "overlap": 0.636
+  },
+  {
+   "id": "69884a8e508247de018c8e3a-2:paraphrase",
+   "chunk_id": "69884a8e508247de018c8e3a-2",
+   "tmdb_id": 1368166,
+   "title": "The Housemaid",
+   "text_sha1": "809ad4f1b259bcd52c2b48f464f46bdf66ce6c82",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the understated nature of the secondary female lead's acting, and why is that approach considered appropriate for her circumstances?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6ad4af44fc6413a6b91d4759-19:keyword",
+   "chunk_id": "6ad4af44fc6413a6b91d4759-19",
+   "tmdb_id": 713704,
+   "title": "Evil Dead Rise",
+   "text_sha1": "e83ef3def2ceec4b5a4c9fa7ab5c8cffb9c5b794",
+   "style": "keyword",
+   "question": "Does the reviewer think the director's focus on making the violence more unpleasant actually makes it more terrifying?",
+   "overlap": 0.2
+  },
+  {
+   "id": "6ad4af44fc6413a6b91d4759-19:paraphrase",
+   "chunk_id": "6ad4af44fc6413a6b91d4759-19",
+   "tmdb_id": 713704,
+   "title": "Evil Dead Rise",
+   "text_sha1": "e83ef3def2ceec4b5a4c9fa7ab5c8cffb9c5b794",
+   "style": "paraphrase",
+   "question": "Is the filmmaker's effort to intensify the discomfort of the gore effective at increasing the horror, or does it just become visually repulsive?",
+   "overlap": 0.0
+  },
+  {
+   "id": "643f0d811b1f3c05ce465a52-0:keyword",
+   "chunk_id": "643f0d811b1f3c05ce465a52-0",
+   "tmdb_id": 642,
+   "title": "Butch Cassidy and the Sundance Kid",
+   "text_sha1": "29874a5d0cd39dcdb0b5b359cd69690a441d7078",
+   "style": "keyword",
+   "question": "Why did the reviewer find the scene where the school teacher undresses at gunpoint to be corny rather than funny?",
+   "overlap": 0.6
+  },
+  {
+   "id": "643f0d811b1f3c05ce465a52-0:paraphrase",
+   "chunk_id": "643f0d811b1f3c05ce465a52-0",
+   "tmdb_id": 642,
+   "title": "Butch Cassidy and the Sundance Kid",
+   "text_sha1": "29874a5d0cd39dcdb0b5b359cd69690a441d7078",
+   "style": "paraphrase",
+   "question": "What was the critic's reaction to the moment the female educator removes her clothing under threat?",
+   "overlap": 0.0
+  },
+  {
+   "id": "69c1dd81d7e3c62e68a259d0-7:keyword",
+   "chunk_id": "69c1dd81d7e3c62e68a259d0-7",
+   "tmdb_id": 949,
+   "title": "Heat",
+   "text_sha1": "92d8b7a6bc964a1d1487feb9035d908342c5f969",
+   "style": "keyword",
+   "question": "Why does the reviewer say the film's strength lies in the similarity between the hunter and the hunted rather than a simple clash of good and evil?",
+   "overlap": 0.429
+  },
+  {
+   "id": "69c1dd81d7e3c62e68a259d0-7:paraphrase",
+   "chunk_id": "69c1dd81d7e3c62e68a259d0-7",
+   "tmdb_id": 949,
+   "title": "Heat",
+   "text_sha1": "92d8b7a6bc964a1d1487feb9035d908342c5f969",
+   "style": "paraphrase",
+   "question": "According to the critic, what is the central thematic focus of the movie, and how does it differ from a standard moral conflict?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5cf590f09251416878ba88d8-14:keyword",
+   "chunk_id": "5cf590f09251416878ba88d8-14",
+   "tmdb_id": 332562,
+   "title": "A Star Is Born",
+   "text_sha1": "b700a5638dca5ee3f532c671ae842b0c0e4b3628",
+   "style": "keyword",
+   "question": "Does the movie suggest that Ally's new style is less authentic than her original look under Maine's influence?",
+   "overlap": 0.636
+  },
+  {
+   "id": "5cf590f09251416878ba88d8-14:paraphrase",
+   "chunk_id": "5cf590f09251416878ba88d8-14",
+   "tmdb_id": 332562,
+   "title": "A Star Is Born",
+   "text_sha1": "b700a5638dca5ee3f532c671ae842b0c0e4b3628",
+   "style": "paraphrase",
+   "question": "Is the protagonist's later appearance portrayed as a fake or inauthentic version of her true self compared to her earlier phase?",
+   "overlap": 0.0
+  },
+  {
+   "id": "668d560f9ea9ba5461064d79-0:keyword",
+   "chunk_id": "668d560f9ea9ba5461064d79-0",
+   "tmdb_id": 799583,
+   "title": "The Ministry of Ungentlemanly Warfare",
+   "text_sha1": "648088d0a539d9a4df2e3806beefc28b9fb811f8",
+   "style": "keyword",
+   "question": "How does the reviewer describe Henry Cavill's portrayal of the deranged leader and his balance of madness with duty?",
+   "overlap": 0.5
+  },
+  {
+   "id": "668d560f9ea9ba5461064d79-0:paraphrase",
+   "chunk_id": "668d560f9ea9ba5461064d79-0",
+   "tmdb_id": 799583,
+   "title": "The Ministry of Ungentlemanly Warfare",
+   "text_sha1": "648088d0a539d9a4df2e3806beefc28b9fb811f8",
+   "style": "paraphrase",
+   "question": "What is the critic's take on the main actor's ability to mix insanity with a strong sense of obligation in his role?",
+   "overlap": 0.091
+  },
+  {
+   "id": "533496429251414460002478-2:keyword",
+   "chunk_id": "533496429251414460002478-2",
+   "tmdb_id": 609,
+   "title": "Poltergeist",
+   "text_sha1": "1f95541a996bbfd06cd935a0e9d0915394a69136",
+   "style": "keyword",
+   "question": "Why does the reviewer consider Craig T. Nelson's portrayal of Steve to be the most realistic father in cinema?",
+   "overlap": 0.333
+  },
+  {
+   "id": "533496429251414460002478-2:paraphrase",
+   "chunk_id": "533496429251414460002478-2",
+   "tmdb_id": 609,
+   "title": "Poltergeist",
+   "text_sha1": "1f95541a996bbfd06cd935a0e9d0915394a69136",
+   "style": "paraphrase",
+   "question": "What is the critic's assessment of the authenticity of the lead male actor's portrayal of the patriarch?",
+   "overlap": 0.0
+  },
+  {
+   "id": "579b3420c3a3686e13000085-1:keyword",
+   "chunk_id": "579b3420c3a3686e13000085-1",
+   "tmdb_id": 268,
+   "title": "Batman",
+   "text_sha1": "541b22286bf1f1472ac955c812fd05efef1dc155",
+   "style": "keyword",
+   "question": "Did the reviewer feel the original hype made the film hard to enjoy initially, and how does it compare to the Dark Knight series now?",
+   "overlap": 0.429
+  },
+  {
+   "id": "579b3420c3a3686e13000085-1:paraphrase",
+   "chunk_id": "579b3420c3a3686e13000085-1",
+   "tmdb_id": 268,
+   "title": "Batman",
+   "text_sha1": "541b22286bf1f1472ac955c812fd05efef1dc155",
+   "style": "paraphrase",
+   "question": "Was the initial excitement surrounding the release too much for the critic to handle, and has their appreciation for the director's approach to the superhero genre grown over time?",
+   "overlap": 0.143
+  },
+  {
+   "id": "6ac8ce32d2a69eb04110d091-2:keyword",
+   "chunk_id": "6ac8ce32d2a69eb04110d091-2",
+   "tmdb_id": 1330021,
+   "title": "Remarkably Bright Creatures",
+   "text_sha1": "f5ccd2c5f9c15503280ff92d2d4fcbc22123ef76",
+   "style": "keyword",
+   "question": "How does the reviewer describe the dynamic between Tova and Cameron, specifically regarding who mentors whom and how they assist each other?",
+   "overlap": 0.273
+  },
+  {
+   "id": "6ac8ce32d2a69eb04110d091-2:paraphrase",
+   "chunk_id": "6ac8ce32d2a69eb04110d091-2",
+   "tmdb_id": 1330021,
+   "title": "Remarkably Bright Creatures",
+   "text_sha1": "f5ccd2c5f9c15503280ff92d2d4fcbc22123ef76",
+   "style": "paraphrase",
+   "question": "What is the nature of the bond formed between the woman and the young man, and how do they support one another's personal growth?",
+   "overlap": 0.167
+  },
+  {
+   "id": "5cdccb750e0a262d10cd1636-29:keyword",
+   "chunk_id": "5cdccb750e0a262d10cd1636-29",
+   "tmdb_id": 487558,
+   "title": "BlacKkKlansman",
+   "text_sha1": "a8efcc1b3a0001009469a5c080e8676b5762339a",
+   "style": "keyword",
+   "question": "Why does the reviewer criticize the fictional explosion for making the KKK look foolish and turning Stallworth into a clichéd hero?",
+   "overlap": 0.75
+  },
+  {
+   "id": "5cdccb750e0a262d10cd1636-29:paraphrase",
+   "chunk_id": "5cdccb750e0a262d10cd1636-29",
+   "tmdb_id": 487558,
+   "title": "BlacKkKlansman",
+   "text_sha1": "a8efcc1b3a0001009469a5c080e8676b5762339a",
+   "style": "paraphrase",
+   "question": "What is the critic's issue with the final scene's resolution and its effect on the protagonist's characterization?",
+   "overlap": 0.0
+  },
+  {
+   "id": "68626a56589f687af59160e4-1:keyword",
+   "chunk_id": "68626a56589f687af59160e4-1",
+   "tmdb_id": 13562,
+   "title": "My Man Godfrey",
+   "text_sha1": "d83cbed1065f8a920a671dd89a0c86725713501d",
+   "style": "keyword",
+   "question": "How does the reviewer describe the way Powell and Lombard manipulate the audience's expectations regarding Tommy's secret past?",
+   "overlap": 0.417
+  },
+  {
+   "id": "68626a56589f687af59160e4-1:paraphrase",
+   "chunk_id": "68626a56589f687af59160e4-1",
+   "tmdb_id": 13562,
+   "title": "My Man Godfrey",
+   "text_sha1": "d83cbed1065f8a920a671dd89a0c86725713501d",
+   "style": "paraphrase",
+   "question": "In what manner do the creators trick viewers about the hidden history of the new servant character?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6a5cb99e81c36434bbd74679-6:keyword",
+   "chunk_id": "6a5cb99e81c36434bbd74679-6",
+   "tmdb_id": 1468683,
+   "title": "Heartstopper Forever",
+   "text_sha1": "79486895861ddf5164a70edf0c1659e7e643abb3",
+   "style": "keyword",
+   "question": "Why does the reviewer find Yasmin Finney's plea for Charlie at Pride so powerful?",
+   "overlap": 0.625
+  },
+  {
+   "id": "6a5cb99e81c36434bbd74679-6:paraphrase",
+   "chunk_id": "6a5cb99e81c36434bbd74679-6",
+   "tmdb_id": 1468683,
+   "title": "Heartstopper Forever",
+   "text_sha1": "79486895861ddf5164a70edf0c1659e7e643abb3",
+   "style": "paraphrase",
+   "question": "What specific scene involving the secondary characters does the critic highlight as having significant emotional impact?",
+   "overlap": 0.182
+  },
+  {
+   "id": "63cc4fcbd363e5009d68191d-2:keyword",
+   "chunk_id": "63cc4fcbd363e5009d68191d-2",
+   "tmdb_id": 370172,
+   "title": "No Time to Die",
+   "text_sha1": "e2e8a5d0a02c16899fa31ff71bceba7547ff020a",
+   "style": "keyword",
+   "question": "Why did the reviewer feel that Lashana Lynch's character was sidelined and the villains were generic?",
+   "overlap": 0.75
+  },
+  {
+   "id": "63cc4fcbd363e5009d68191d-2:paraphrase",
+   "chunk_id": "63cc4fcbd363e5009d68191d-2",
+   "tmdb_id": 370172,
+   "title": "No Time to Die",
+   "text_sha1": "e2e8a5d0a02c16899fa31ff71bceba7547ff020a",
+   "style": "paraphrase",
+   "question": "What was the critic's main complaint regarding the supporting cast and the antagonists' development?",
+   "overlap": 0.0
+  },
+  {
+   "id": "69d9e13b90817cb973026909-2:keyword",
+   "chunk_id": "69d9e13b90817cb973026909-2",
+   "tmdb_id": 1325734,
+   "title": "The Drama",
+   "text_sha1": "20c4b34575d27d24f1b8a965fdb42c063c5cc2d3",
+   "style": "keyword",
+   "question": "How does the film use flashbacks with the bride's younger self to explore themes of judgmentalism and forgiveness?",
+   "overlap": 0.5
+  },
+  {
+   "id": "69d9e13b90817cb973026909-2:paraphrase",
+   "chunk_id": "69d9e13b90817cb973026909-2",
+   "tmdb_id": 1325734,
+   "title": "The Drama",
+   "text_sha1": "20c4b34575d27d24f1b8a965fdb42c063c5cc2d3",
+   "style": "paraphrase",
+   "question": "In what way do the retrospective scenes featuring the female lead's past reveal the true nature of the main cast members?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5e94951d2cde980014c5e95c-6:keyword",
+   "chunk_id": "5e94951d2cde980014c5e95c-6",
+   "tmdb_id": 570670,
+   "title": "The Invisible Man",
+   "text_sha1": "b2927098f088682e272317d84724d1fee9ccdc9c",
+   "style": "keyword",
+   "question": "Why does the reviewer think Cecilia's mental decay needed more clarity despite the satisfying redemption?",
+   "overlap": 0.5
+  },
+  {
+   "id": "5e94951d2cde980014c5e95c-6:paraphrase",
+   "chunk_id": "5e94951d2cde980014c5e95c-6",
+   "tmdb_id": 570670,
+   "title": "The Invisible Man",
+   "text_sha1": "b2927098f088682e272317d84724d1fee9ccdc9c",
+   "style": "paraphrase",
+   "question": "What specific aspect of the female protagonist's psychological deterioration did the critic feel lacked sufficient detail to maximize the emotional impact?",
+   "overlap": 0.071
+  },
+  {
+   "id": "68e77e288ce66a37c1aa1459-1:keyword",
+   "chunk_id": "68e77e288ce66a37c1aa1459-1",
+   "tmdb_id": 1242419,
+   "title": "Roofman",
+   "text_sha1": "b6b8bc140cdcb3a1b7a3894de7abda3aa03e9e47",
+   "style": "keyword",
+   "question": "How does the protagonist gain access to fast food restaurants and what is his demeanor toward the staff?",
+   "overlap": 0.444
+  },
+  {
+   "id": "68e77e288ce66a37c1aa1459-1:paraphrase",
+   "chunk_id": "68e77e288ce66a37c1aa1459-1",
+   "tmdb_id": 1242419,
+   "title": "Roofman",
+   "text_sha1": "b6b8bc140cdcb3a1b7a3894de7abda3aa03e9e47",
+   "style": "paraphrase",
+   "question": "What method does the criminal use to enter commercial establishments, and how does he interact with the employees present?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5b37d8cc0e0a26401a03444d-3:keyword",
+   "chunk_id": "5b37d8cc0e0a26401a03444d-3",
+   "tmdb_id": 11046,
+   "title": "Where Eagles Dare",
+   "text_sha1": "284c3b1948e218fcab4be28fb18b1f56f29585b2",
+   "style": "keyword",
+   "question": "How does the reviewer compare Richard Burton's charisma to Clint Eastwood's performance in the film?",
+   "overlap": 0.333
+  },
+  {
+   "id": "5b37d8cc0e0a26401a03444d-3:paraphrase",
+   "chunk_id": "5b37d8cc0e0a26401a03444d-3",
+   "tmdb_id": 11046,
+   "title": "Where Eagles Dare",
+   "text_sha1": "284c3b1948e218fcab4be28fb18b1f56f29585b2",
+   "style": "paraphrase",
+   "question": "In what way does the critic feel the British actor's presence overshadows the American co-star's contribution?",
+   "overlap": 0.3
+  },
+  {
+   "id": "5e4df6d89b86160018699c80-2:keyword",
+   "chunk_id": "5e4df6d89b86160018699c80-2",
+   "tmdb_id": 496243,
+   "title": "Parasite",
+   "text_sha1": "4df07c18c263a62f52fea2d52a5c9e5ff7494b90",
+   "style": "keyword",
+   "question": "Why does the reviewer compare the movie to Ulysses and claim it becomes its own genre?",
+   "overlap": 0.429
+  },
+  {
+   "id": "5e4df6d89b86160018699c80-2:paraphrase",
+   "chunk_id": "5e4df6d89b86160018699c80-2",
+   "tmdb_id": 496243,
+   "title": "Parasite",
+   "text_sha1": "4df07c18c263a62f52fea2d52a5c9e5ff7494b90",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the work's ability to blend multiple styles into a unique category?",
+   "overlap": 0.0
+  },
+  {
+   "id": "5e2f2a45c56d2d00154e5d8d-0:keyword",
+   "chunk_id": "5e2f2a45c56d2d00154e5d8d-0",
+   "tmdb_id": 76341,
+   "title": "Mad Max: Fury Road",
+   "text_sha1": "cdc206503120bf3ac7ddd47bf4ab328afe7cac59",
+   "style": "keyword",
+   "question": "How does the reviewer describe the transformation of the remaining humans in the post-apocalyptic wasteland?",
+   "overlap": 0.375
+  },
+  {
+   "id": "5e2f2a45c56d2d00154e5d8d-0:paraphrase",
+   "chunk_id": "5e2f2a45c56d2d00154e5d8d-0",
+   "tmdb_id": 76341,
+   "title": "Mad Max: Fury Road",
+   "text_sha1": "cdc206503120bf3ac7ddd47bf4ab328afe7cac59",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the state of the surviving population in the desolate setting?",
+   "overlap": 0.0
+  },
+  {
+   "id": "603d2edc8d1b8e00518df0ac-3:keyword",
+   "chunk_id": "603d2edc8d1b8e00518df0ac-3",
+   "tmdb_id": 661914,
+   "title": "One Night in Miami...",
+   "text_sha1": "dd3102a9e0aa3147a547f000d6f6ac477339c696",
+   "style": "keyword",
+   "question": "Why does the reviewer say the screenplay is innovative and that the debates remain applicable to today?",
+   "overlap": 0.5
+  },
+  {
+   "id": "603d2edc8d1b8e00518df0ac-3:paraphrase",
+   "chunk_id": "603d2edc8d1b8e00518df0ac-3",
+   "tmdb_id": 661914,
+   "title": "One Night in Miami...",
+   "text_sha1": "dd3102a9e0aa3147a547f000d6f6ac477339c696",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the relevance of the characters' discussions in the present day and the quality of the writing?",
+   "overlap": 0.111
+  },
+  {
+   "id": "64399c6d29383502f8a99643-1:keyword",
+   "chunk_id": "64399c6d29383502f8a99643-1",
+   "tmdb_id": 457799,
+   "title": "Extremely Wicked, Shockingly Evil and Vile",
+   "text_sha1": "a9c5a40e9aadd48e520b928d278fafc355401fcf",
+   "style": "keyword",
+   "question": "Why does the reviewer think the film's attempt to avoid triggers makes Ted Bundy look almost heroic?",
+   "overlap": 0.5
+  },
+  {
+   "id": "64399c6d29383502f8a99643-1:paraphrase",
+   "chunk_id": "64399c6d29383502f8a99643-1",
+   "tmdb_id": 457799,
+   "title": "Extremely Wicked, Shockingly Evil and Vile",
+   "text_sha1": "a9c5a40e9aadd48e520b928d278fafc355401fcf",
+   "style": "paraphrase",
+   "question": "In what way did the creators' desire to be sensitive to audience feelings result in the antagonist appearing sympathetic?",
+   "overlap": 0.0
+  },
+  {
+   "id": "69e391fe3f67b74adf395d94-2:keyword",
+   "chunk_id": "69e391fe3f67b74adf395d94-2",
+   "tmdb_id": 37257,
+   "title": "Witness for the Prosecution",
+   "text_sha1": "0db873872687f3c925fc452d77e4c4d5e02b4684",
+   "style": "keyword",
+   "question": "Why does the reviewer say the twist was telegraphed by the defense being too neat?",
+   "overlap": 0.667
+  },
+  {
+   "id": "69e391fe3f67b74adf395d94-2:paraphrase",
+   "chunk_id": "69e391fe3f67b74adf395d94-2",
+   "tmdb_id": 37257,
+   "title": "Witness for the Prosecution",
+   "text_sha1": "0db873872687f3c925fc452d77e4c4d5e02b4684",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the abruptness of the final scene and its impact on the overall experience?",
+   "overlap": 0.0
+  },
+  {
+   "id": "58aef3839251410b2c007fc3-0:keyword",
+   "chunk_id": "58aef3839251410b2c007fc3-0",
+   "tmdb_id": 105,
+   "title": "Back to the Future",
+   "text_sha1": "2f3b83775ac4ad1ff8fdfaf0861492c96c3f8969",
+   "style": "keyword",
+   "question": "Did the reviewer find the plot confusing because the film moves so fast?",
+   "overlap": 0.5
+  },
+  {
+   "id": "58aef3839251410b2c007fc3-0:paraphrase",
+   "chunk_id": "58aef3839251410b2c007fc3-0",
+   "tmdb_id": 105,
+   "title": "Back to the Future",
+   "text_sha1": "2f3b83775ac4ad1ff8fdfaf0861492c96c3f8969",
+   "style": "paraphrase",
+   "question": "Was the critic distracted by the rapid pacing to the point where they missed the story details?",
+   "overlap": 0.0
+  },
+  {
+   "id": "695ec0bef51419a72c6ec279-2:keyword",
+   "chunk_id": "695ec0bef51419a72c6ec279-2",
+   "tmdb_id": 787699,
+   "title": "Wonka",
+   "text_sha1": "6720e147c726d18f1dc3e821f6706e3be4e9caca",
+   "style": "keyword",
+   "question": "¿Por qué el crítico dice que la película avanza por inercia en lugar de tener urgencia narrativa?",
+   "overlap": 0.583
+  },
+  {
+   "id": "695ec0bef51419a72c6ec279-2:paraphrase",
+   "chunk_id": "695ec0bef51419a72c6ec279-2",
+   "tmdb_id": 787699,
+   "title": "Wonka",
+   "text_sha1": "6720e147c726d18f1dc3e821f6706e3be4e9caca",
+   "style": "paraphrase",
+   "question": "¿Qué opina el autor sobre la motivación y el ritmo del desarrollo de la trama?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6796f8899ca029099c2b01a3-2:keyword",
+   "chunk_id": "6796f8899ca029099c2b01a3-2",
+   "tmdb_id": 259693,
+   "title": "The Conjuring 2",
+   "text_sha1": "84070ac6a1ada66570c8bc5e1c69684c476a937c",
+   "style": "keyword",
+   "question": "Why does the reviewer feel the human characters lack jeopardy, specifically regarding the decision to save the dog?",
+   "overlap": 0.545
+  },
+  {
+   "id": "6796f8899ca029099c2b01a3-2:paraphrase",
+   "chunk_id": "6796f8899ca029099c2b01a3-2",
+   "tmdb_id": 259693,
+   "title": "The Conjuring 2",
+   "text_sha1": "84070ac6a1ada66570c8bc5e1c69684c476a937c",
+   "style": "paraphrase",
+   "question": "What is the critic's complaint about the safety of the protagonists and the specific animal that was spared from death?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6636091a8de0ae0129f5f362-1:keyword",
+   "chunk_id": "6636091a8de0ae0129f5f362-1",
+   "tmdb_id": 38810,
+   "title": "Dogtooth",
+   "text_sha1": "34542174840cc0b972229bd43acab45d9e3c5080",
+   "style": "keyword",
+   "question": "How does the reviewer describe the father's reaction to the daughter's plan to escape the family's control?",
+   "overlap": 0.111
+  },
+  {
+   "id": "6636091a8de0ae0129f5f362-1:paraphrase",
+   "chunk_id": "6636091a8de0ae0129f5f362-1",
+   "tmdb_id": 38810,
+   "title": "Dogtooth",
+   "text_sha1": "34542174840cc0b972229bd43acab45d9e3c5080",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the patriarch's response when the youngest child attempts to liberate herself from the household's oppressive rules?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6624d9ec63e6fb014bfb72f9-1:keyword",
+   "chunk_id": "6624d9ec63e6fb014bfb72f9-1",
+   "tmdb_id": 786,
+   "title": "Almost Famous",
+   "text_sha1": "8d0ff37fa9bba1c457ce23fc2047d62f1fb068ee",
+   "style": "keyword",
+   "question": "How does the reviewer describe the protagonist's transition from being star-struck to seeing the music industry for what it really is?",
+   "overlap": 0.5
+  },
+  {
+   "id": "6624d9ec63e6fb014bfb72f9-1:paraphrase",
+   "chunk_id": "6624d9ec63e6fb014bfb72f9-1",
+   "tmdb_id": 786,
+   "title": "Almost Famous",
+   "text_sha1": "8d0ff37fa9bba1c457ce23fc2047d62f1fb068ee",
+   "style": "paraphrase",
+   "question": "In what way does the main character's perception of the touring lifestyle evolve throughout the narrative?",
+   "overlap": 0.0
+  },
+  {
+   "id": "59bb359ac3a3680ef0004b79-2:keyword",
+   "chunk_id": "59bb359ac3a3680ef0004b79-2",
+   "tmdb_id": 399057,
+   "title": "The Killing of a Sacred Deer",
+   "text_sha1": "51dd7bd7b3faae53b14f09f30b83169323dd1db4",
+   "style": "keyword",
+   "question": "What did Colin Farrell say about his future collaboration with Lanthimos during the Q&A?",
+   "overlap": 0.571
+  },
+  {
+   "id": "59bb359ac3a3680ef0004b79-2:paraphrase",
+   "chunk_id": "59bb359ac3a3680ef0004b79-2",
+   "tmdb_id": 399057,
+   "title": "The Killing of a Sacred Deer",
+   "text_sha1": "51dd7bd7b3faae53b14f09f30b83169323dd1db4",
+   "style": "paraphrase",
+   "question": "Did the male lead mention any upcoming joint ventures with the filmmaker at the post-showing interview?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6abac36f1ab2b23648e18d0e-0:keyword",
+   "chunk_id": "6abac36f1ab2b23648e18d0e-0",
+   "tmdb_id": 1327819,
+   "title": "Hoppers",
+   "text_sha1": "00a6cb6fdb513aeef0630859d5ba8805261c1371",
+   "style": "keyword",
+   "question": "How does the reviewer describe the humor and the specific animation style that blends human designs with stop-motion textures?",
+   "overlap": 0.583
+  },
+  {
+   "id": "6abac36f1ab2b23648e18d0e-0:paraphrase",
+   "chunk_id": "6abac36f1ab2b23648e18d0e-0",
+   "tmdb_id": 1327819,
+   "title": "Hoppers",
+   "text_sha1": "00a6cb6fdb513aeef0630859d5ba8805261c1371",
+   "style": "paraphrase",
+   "question": "What is the critic's take on the tone of the comedy and the visual approach used for the creatures and environments?",
+   "overlap": 0.111
+  },
+  {
+   "id": "5ca624e20e0a2657cc9fd65b-4:keyword",
+   "chunk_id": "5ca624e20e0a2657cc9fd65b-4",
+   "tmdb_id": 287947,
+   "title": "Shazam!",
+   "text_sha1": "cd602e20f175377fcba8ba698e0d46effef0f747",
+   "style": "keyword",
+   "question": "Why did the reviewer feel the initial humor was off, and how did the sound design enhance the action sequences?",
+   "overlap": 0.667
+  },
+  {
+   "id": "5ca624e20e0a2657cc9fd65b-4:paraphrase",
+   "chunk_id": "5ca624e20e0a2657cc9fd65b-4",
+   "tmdb_id": 287947,
+   "title": "Shazam!",
+   "text_sha1": "cd602e20f175377fcba8ba698e0d46effef0f747",
+   "style": "paraphrase",
+   "question": "What was the critic's reaction to the early comedic timing, and how did the audio mix make the combat feel more impactful?",
+   "overlap": 0.091
+  },
+  {
+   "id": "67a78fd31c0f3abf87e073fc-0:keyword",
+   "chunk_id": "67a78fd31c0f3abf87e073fc-0",
+   "tmdb_id": 243,
+   "title": "High Fidelity",
+   "text_sha1": "f2098d7e7d868341e5054216edff47be45654db2",
+   "style": "keyword",
+   "question": "How does the reviewer describe the business status of the record shop owned by Rob, considering the presence of Dick and Barry?",
+   "overlap": 0.5
+  },
+  {
+   "id": "67a78fd31c0f3abf87e073fc-0:paraphrase",
+   "chunk_id": "67a78fd31c0f3abf87e073fc-0",
+   "tmdb_id": 243,
+   "title": "High Fidelity",
+   "text_sha1": "f2098d7e7d868341e5054216edff47be45654db2",
+   "style": "paraphrase",
+   "question": "What is the state of the protagonist's retail venture, given the impact of his two eccentric coworkers and the declining demand for physical music formats?",
+   "overlap": 0.071
+  },
+  {
+   "id": "6437dedf1d538601135b7573-2:keyword",
+   "chunk_id": "6437dedf1d538601135b7573-2",
+   "tmdb_id": 1924,
+   "title": "Superman",
+   "text_sha1": "1813faa70594b2a5cdbe7f5b2b2dc42d890faff8",
+   "style": "keyword",
+   "question": "What does the reviewer say about Christopher Reeve's charisma and Gene Hackman's performance as the villain?",
+   "overlap": 0.111
+  },
+  {
+   "id": "6437dedf1d538601135b7573-2:paraphrase",
+   "chunk_id": "6437dedf1d538601135b7573-2",
+   "tmdb_id": 1924,
+   "title": "Superman",
+   "text_sha1": "1813faa70594b2a5cdbe7f5b2b2dc42d890faff8",
+   "style": "paraphrase",
+   "question": "How does the critic describe the lead actor's charm and the antagonist's portrayal?",
+   "overlap": 0.143
+  },
+  {
+   "id": "5dc5a360ab1bc70013ff7b68-6:keyword",
+   "chunk_id": "5dc5a360ab1bc70013ff7b68-6",
+   "tmdb_id": 522162,
+   "title": "Midway",
+   "text_sha1": "ff3414df0f8ee3c01c42eab4b7c438586ba71402",
+   "style": "keyword",
+   "question": "Why does the reviewer find the exposition unrealistic and how does it affect the pacing?",
+   "overlap": 0.5
+  },
+  {
+   "id": "5dc5a360ab1bc70013ff7b68-6:paraphrase",
+   "chunk_id": "5dc5a360ab1bc70013ff7b68-6",
+   "tmdb_id": 522162,
+   "title": "Midway",
+   "text_sha1": "ff3414df0f8ee3c01c42eab4b7c438586ba71402",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the dialogue's clarity and the overall tempo of the non-combat scenes?",
+   "overlap": 0.111
+  },
+  {
+   "id": "6942ae53e87cb39ff608f608-1:keyword",
+   "chunk_id": "6942ae53e87cb39ff608f608-1",
+   "tmdb_id": 1214931,
+   "title": "Nuremberg",
+   "text_sha1": "c1280bb7436bf08d966f6e96303cb670ea9be698",
+   "style": "keyword",
+   "question": "Does the reviewer clarify that this film is not a remake of the 1961 classic 'Judgment at Nuremberg'?",
+   "overlap": 0.571
+  },
+  {
+   "id": "6942ae53e87cb39ff608f608-1:paraphrase",
+   "chunk_id": "6942ae53e87cb39ff608f608-1",
+   "tmdb_id": 1214931,
+   "title": "Nuremberg",
+   "text_sha1": "c1280bb7436bf08d966f6e96303cb670ea9be698",
+   "style": "paraphrase",
+   "question": "Is the critic careful to distinguish this production from the famous 1961 cinematic adaptation of the same historical events?",
+   "overlap": 0.111
+  },
+  {
+   "id": "6acfebdab2a7e6099e3805ff-16:keyword",
+   "chunk_id": "6acfebdab2a7e6099e3805ff-16",
+   "tmdb_id": 937020,
+   "title": "Jailer",
+   "text_sha1": "7d85844cd5ae6e698c07b3608b686c36618697b6",
+   "style": "keyword",
+   "question": "How does Muthuvel's decision to kill Arjun and discard the childhood tooth symbolize his prioritization of principles over paternal attachment?",
+   "overlap": 0.667
+  },
+  {
+   "id": "6acfebdab2a7e6099e3805ff-16:paraphrase",
+   "chunk_id": "6acfebdab2a7e6099e3805ff-16",
+   "tmdb_id": 937020,
+   "title": "Jailer",
+   "text_sha1": "7d85844cd5ae6e698c07b3608b686c36618697b6",
+   "style": "paraphrase",
+   "question": "In what way does the protagonist's choice to eliminate his son and throw away the keepsake show that his ethical code outweighs his family bonds?",
+   "overlap": 0.071
+  },
+  {
+   "id": "62b0bdda5a5ed0005210c95e-0:keyword",
+   "chunk_id": "62b0bdda5a5ed0005210c95e-0",
+   "tmdb_id": 505600,
+   "title": "Booksmart",
+   "text_sha1": "8e576a1191f0d1d367175f1936f5b859159c92a5",
+   "style": "keyword",
+   "question": "Why does the reviewer say the film gives an honest voice to the smart girl?",
+   "overlap": 0.625
+  },
+  {
+   "id": "62b0bdda5a5ed0005210c95e-0:paraphrase",
+   "chunk_id": "62b0bdda5a5ed0005210c95e-0",
+   "tmdb_id": 505600,
+   "title": "Booksmart",
+   "text_sha1": "8e576a1191f0d1d367175f1936f5b859159c92a5",
+   "style": "paraphrase",
+   "question": "In what way does the critic feel the movie authentically represents the experience of being an intelligent female student?",
+   "overlap": 0.1
+  },
+  {
+   "id": "6991f8d711430905432aee1f-1:keyword",
+   "chunk_id": "6991f8d711430905432aee1f-1",
+   "tmdb_id": 1242898,
+   "title": "Predator: Badlands",
+   "text_sha1": "c067bcf8630c4ce580627c7b7f21be0accefdd5c",
+   "style": "keyword",
+   "question": "Why does the reviewer consider the ending a standout moment that cements the film as a definitive peak for the series?",
+   "overlap": 0.6
+  },
+  {
+   "id": "6991f8d711430905432aee1f-1:paraphrase",
+   "chunk_id": "6991f8d711430905432aee1f-1",
+   "tmdb_id": 1242898,
+   "title": "Predator: Badlands",
+   "text_sha1": "c067bcf8630c4ce580627c7b7f21be0accefdd5c",
+   "style": "paraphrase",
+   "question": "What specific aspect of the finale leads the critic to label this installment the highest point in the franchise's history?",
+   "overlap": 0.0
+  },
+  {
+   "id": "58a8c9679251410a0e002e67-1:keyword",
+   "chunk_id": "58a8c9679251410a0e002e67-1",
+   "tmdb_id": 101299,
+   "title": "The Hunger Games: Catching Fire",
+   "text_sha1": "0c4da55edb88a6c28a0c01de37ea599a3ad1811d",
+   "style": "keyword",
+   "question": "How does the reviewer describe the conflict between Katniss's fear of collateral damage and the other character's willingness to hurt people for the revolution?",
+   "overlap": 0.231
+  },
+  {
+   "id": "58a8c9679251410a0e002e67-1:paraphrase",
+   "chunk_id": "58a8c9679251410a0e002e67-1",
+   "tmdb_id": 101299,
+   "title": "The Hunger Games: Catching Fire",
+   "text_sha1": "0c4da55edb88a6c28a0c01de37ea599a3ad1811d",
+   "style": "paraphrase",
+   "question": "What is the critic's take on the differing approaches to overthrowing the regime, specifically regarding the trade-off between civilian safety and political progress?",
+   "overlap": 0.0
+  },
+  {
+   "id": "69457873edfc44b8a97ab51e-4:keyword",
+   "chunk_id": "69457873edfc44b8a97ab51e-4",
+   "tmdb_id": 83533,
+   "title": "Avatar: Fire and Ash",
+   "text_sha1": "ddbba87e9f092a6397d578e1c58be1565087fda5",
+   "style": "keyword",
+   "question": "Why does the reviewer find Varang's rage compelling, and what specific traumatic experiences shape her motivation for annihilation?",
+   "overlap": 0.273
+  },
+  {
+   "id": "69457873edfc44b8a97ab51e-4:paraphrase",
+   "chunk_id": "69457873edfc44b8a97ab51e-4",
+   "tmdb_id": 83533,
+   "title": "Avatar: Fire and Ash",
+   "text_sha1": "ddbba87e9f092a6397d578e1c58be1565087fda5",
+   "style": "paraphrase",
+   "question": "What underlying personal history makes the main antagonist's fury so engaging, and how does her background influence her desire for total destruction instead of recovery?",
+   "overlap": 0.067
+  },
+  {
+   "id": "6022dc52c669ad003ec1fc2e-1:keyword",
+   "chunk_id": "6022dc52c669ad003ec1fc2e-1",
+   "tmdb_id": 722913,
+   "title": "Malcolm & Marie",
+   "text_sha1": "6f01ee236d38fdfc712bbb163f47597f96c52b13",
+   "style": "keyword",
+   "question": "Why does the reviewer say the movie is worth watching just to see Malcolm destroy the mac and cheese?",
+   "overlap": 0.6
+  },
+  {
+   "id": "6022dc52c669ad003ec1fc2e-1:paraphrase",
+   "chunk_id": "6022dc52c669ad003ec1fc2e-1",
+   "tmdb_id": 722913,
+   "title": "Malcolm & Marie",
+   "text_sha1": "6f01ee236d38fdfc712bbb163f47597f96c52b13",
+   "style": "paraphrase",
+   "question": "What specific moment involving food does the critic highlight as the primary reason to view this production?",
+   "overlap": 0.0
+  },
+  {
+   "id": "628b40189a64350065ac8b37-0:keyword",
+   "chunk_id": "628b40189a64350065ac8b37-0",
+   "tmdb_id": 639933,
+   "title": "The Northman",
+   "text_sha1": "8db514a839b63adab10e2971a039abdec90dd684",
+   "style": "keyword",
+   "question": "Why did the reviewer find the Vikings in this movie boring and animalistic?",
+   "overlap": 0.333
+  },
+  {
+   "id": "628b40189a64350065ac8b37-0:paraphrase",
+   "chunk_id": "628b40189a64350065ac8b37-0",
+   "tmdb_id": 639933,
+   "title": "The Northman",
+   "text_sha1": "8db514a839b63adab10e2971a039abdec90dd684",
+   "style": "paraphrase",
+   "question": "What specific aspect of the characters' behavior caused the critic to feel unengaged and rate the production poorly?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6ab532e0e63042db82fa1b78-2:keyword",
+   "chunk_id": "6ab532e0e63042db82fa1b78-2",
+   "tmdb_id": 1079091,
+   "title": "It Ends with Us",
+   "text_sha1": "682a4b574144aea52974bf7f029e3ddbdad23d26",
+   "style": "keyword",
+   "question": "How does the reviewer describe Justin Baldoni's performance as Ryle and the contrast provided by Brandon Sklenar?",
+   "overlap": 0.5
+  },
+  {
+   "id": "6ab532e0e63042db82fa1b78-2:paraphrase",
+   "chunk_id": "6ab532e0e63042db82fa1b78-2",
+   "tmdb_id": 1079091,
+   "title": "It Ends with Us",
+   "text_sha1": "682a4b574144aea52974bf7f029e3ddbdad23d26",
+   "style": "paraphrase",
+   "question": "What is the critic's take on the lead actor's portrayal of the antagonist and the supporting cast member's role in balancing the narrative?",
+   "overlap": 0.0
+  },
+  {
+   "id": "6973753ab4c5608ec6e3d6ef-0:keyword",
+   "chunk_id": "6973753ab4c5608ec6e3d6ef-0",
+   "tmdb_id": 335,
+   "title": "Once Upon a Time in the West",
+   "text_sha1": "65a03c0059eabba179129a7e6f709861604dddff",
+   "style": "keyword",
+   "question": "Who hired Frank and his longcoat assassins to commit the slaughter that Jill encounters?",
+   "overlap": 0.75
+  },
+  {
+   "id": "6973753ab4c5608ec6e3d6ef-0:paraphrase",
+   "chunk_id": "6973753ab4c5608ec6e3d6ef-0",
+   "tmdb_id": 335,
+   "title": "Once Upon a Time in the West",
+   "text_sha1": "65a03c0059eabba179129a7e6f709861604dddff",
+   "style": "paraphrase",
+   "question": "Which character arranged for the hitmen to kill the family so they could seize the property?",
+   "overlap": 0.143
+  },
+  {
+   "id": "6902a0710e4412d2906d6e40-1:keyword",
+   "chunk_id": "6902a0710e4412d2906d6e40-1",
+   "tmdb_id": 769,
+   "title": "GoodFellas",
+   "text_sha1": "4bb77dd7aee4b7516a7579e9c435ab7c5e3612e1",
+   "style": "keyword",
+   "question": "How does the reviewer describe the tension between identification and recoil as the film's heart?",
+   "overlap": 0.625
+  },
+  {
+   "id": "6902a0710e4412d2906d6e40-1:paraphrase",
+   "chunk_id": "6902a0710e4412d2906d6e40-1",
+   "tmdb_id": 769,
+   "title": "GoodFellas",
+   "text_sha1": "4bb77dd7aee4b7516a7579e9c435ab7c5e3612e1",
+   "style": "paraphrase",
+   "question": "In what way does the critic argue that the audience's conflicting feelings of attraction and repulsion toward the protagonists define the core of the narrative?",
+   "overlap": 0.0
+  },
+  {
+   "id": "56207e5dc3a3680e16006271-6:keyword",
+   "chunk_id": "56207e5dc3a3680e16006271-6",
+   "tmdb_id": 207703,
+   "title": "Kingsman: The Secret Service",
+   "text_sha1": "ab8aa43fde656cc854d360aa16b21473a3dbb8be",
+   "style": "keyword",
+   "question": "How does the reviewer describe Taron Egerton's character Eggsy Unwin in terms of his appeal to young male viewers?",
+   "overlap": 0.167
+  },
+  {
+   "id": "56207e5dc3a3680e16006271-6:paraphrase",
+   "chunk_id": "56207e5dc3a3680e16006271-6",
+   "tmdb_id": 207703,
+   "title": "Kingsman: The Secret Service",
+   "text_sha1": "ab8aa43fde656cc854d360aa16b21473a3dbb8be",
+   "style": "paraphrase",
+   "question": "What does the critic say about the impact of the young protagonist on adolescent boys seeking excitement?",
+   "overlap": 0.0
+  },
+  {
+   "id": "56207bd192514171cb006642-6:keyword",
+   "chunk_id": "56207bd192514171cb006642-6",
+   "tmdb_id": 102899,
+   "title": "Ant-Man",
+   "text_sha1": "c07c87e6c196aed0198a9d401c1d11381bf6c080",
+   "style": "keyword",
+   "question": "How does the reviewer describe the dynamic between the fathers and their daughters in the film?",
+   "overlap": 0.429
+  },
+  {
+   "id": "56207bd192514171cb006642-6:paraphrase",
+   "chunk_id": "56207bd192514171cb006642-6",
+   "tmdb_id": 102899,
+   "title": "Ant-Man",
+   "text_sha1": "c07c87e6c196aed0198a9d401c1d11381bf6c080",
+   "style": "paraphrase",
+   "question": "What is the critic's view on the emotional conflict between the male protagonists and their female offspring?",
+   "overlap": 0.111
+  }
+ ]
+}

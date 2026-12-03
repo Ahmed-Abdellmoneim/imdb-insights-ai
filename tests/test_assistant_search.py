@@ -108,3 +108,38 @@ def test_connect_installs_fts_on_a_fresh_host(monkeypatch, tmp_path):
     monkeypatch.setattr(search.duckdb, "connect", lambda *args, **kwargs: FreshHost())
     search.connect(tmp_path / "w.duckdb")
     assert calls == ["LOAD fts", "INSTALL fts", "LOAD fts"]
+
+
+class ReverseReranker:
+    """Puts the fused ranking in reverse, to show the reranker decides the final order."""
+
+    def __init__(self):
+        self.seen = []
+
+    def rerank(self, query, ids, texts):
+        self.seen.append((query, list(ids), list(texts)))
+        return list(reversed(ids))
+
+
+def test_reranker_reorders_the_fused_candidates(con):
+    plain = search.hybrid_search(con, FakeEmbedder(), "score", k=4)
+    reranker = ReverseReranker()
+    reranked = search.hybrid_search(con, FakeEmbedder(), "score", k=4, reranker=reranker)
+    assert list(reranked["chunk_id"]) == list(reversed(plain["chunk_id"]))
+    assert list(reranked["rank"]) == [1, 2, 3, 4]
+    query, ids, texts = reranker.seen[0]
+    assert query == "score" and ids == list(plain["chunk_id"])
+    assert texts == list(plain["text"])  # the reranker reads the passages themselves
+
+
+def test_rerank_ranking_only_reorders_the_head(con, monkeypatch):
+    from imdb_insights.assistant import reranker
+
+    monkeypatch.setattr(reranker, "RERANK_CANDIDATES", 2)
+    fused = ["r1-0", "r2-0", "r3-0", "r4-0"]
+    assert search.rerank_ranking(con, ReverseReranker(), "q", fused) == [
+        "r2-0",
+        "r1-0",
+        "r3-0",
+        "r4-0",
+    ]

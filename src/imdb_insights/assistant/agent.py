@@ -145,10 +145,17 @@ class Answer:
 
 class Agent:
     def __init__(
-        self, client, model: str, db_path: Path, embedder: Embedder, *, temperature: float = 0
+        self,
+        client,
+        model: str,
+        db_path: Path,
+        embedder: Embedder,
+        *,
+        reranker=None,
+        temperature: float = 0,
     ) -> None:
         self.client, self.model, self.db_path = client, model, db_path
-        self.embedder, self.temperature = embedder, temperature
+        self.embedder, self.reranker, self.temperature = embedder, reranker, temperature
 
     # --- tools --------------------------------------------------------------------------
 
@@ -169,6 +176,7 @@ class Agent:
                 args["query"],
                 k=PASSAGES_PER_SEARCH,
                 tmdb_id=movie.tmdb_id if movie else None,
+                reranker=self.reranker,
             )
         finally:
             con.close()

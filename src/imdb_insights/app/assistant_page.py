@@ -24,6 +24,13 @@ def _embedder():
     return Embedder(get_settings().data_dir / "models" / "bge-small-en-v1.5")
 
 
+@st.cache_resource(show_spinner="Loading the reranking model…")
+def _reranker():
+    from ..assistant.reranker import Reranker, default_model_dir
+
+    return Reranker(default_model_dir(get_settings().data_dir))
+
+
 @st.cache_resource
 def _client():
     from openai import OpenAI
@@ -149,7 +156,9 @@ def assistant_page() -> None:
             {"role": "user", "content": question},
             {"role": "assistant", "content": answer.text},
         ]
-    agent = Agent(_client(), settings.llm_model, data.database_path(), _embedder())
+    agent = Agent(
+        _client(), settings.llm_model, data.database_path(), _embedder(), reranker=_reranker()
+    )
     with st.chat_message("assistant"):
         with st.spinner("Thinking…"):
             try:

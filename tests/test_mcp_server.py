@@ -30,7 +30,7 @@ def server(tmp_path_factory):
     )
     report = pipeline.quality_report(col, tables)
     db = pipeline.write_outputs(tables, report, tmp / "processed", pipeline.datetime.now())
-    return create_server(db, embedder_factory=FakePassageEmbedder)
+    return create_server(db, embedder_factory=FakePassageEmbedder, reranker_factory=lambda: None)
 
 
 def run(server, fn):
@@ -91,6 +91,10 @@ def test_schema_resource(server):
 
 
 def test_missing_warehouse_gives_instructions(tmp_path):
-    lonely = create_server(tmp_path / "nothing.duckdb", embedder_factory=FakePassageEmbedder)
+    lonely = create_server(
+        tmp_path / "nothing.duckdb",
+        embedder_factory=FakePassageEmbedder,
+        reranker_factory=lambda: None,
+    )
     result = call(lonely, "top_movies", {})
     assert result.is_error and "publish pull" in result.content[0].text

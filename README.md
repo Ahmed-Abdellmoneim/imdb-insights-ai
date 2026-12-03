@@ -59,7 +59,7 @@ flowchart TB
         embed --> duck[(DuckDB warehouse<br/>+ FTS index)]
     end
     duck -->|private HF dataset| app[Streamlit app]
-    app --> agent[Assistant:<br/>guarded SQL + hybrid search]
+    app --> agent[Assistant:<br/>guarded SQL + hybrid search<br/>+ reranker]
     agent <--> llm[Groq free tier<br/>gpt-oss-120b]
     app --> write[Write a review] -->|private HF dataset| queue[(Submissions)]
     queue -->|manual moderation| community
@@ -218,9 +218,10 @@ ask "..."`). A tool-calling agent picks between two tools:
   own parser must classify it as a single SELECT, the connection is read-only, external
   access is disabled (a `SELECT * FROM read_csv('/etc/passwd')` parses as SELECT but is
   refused), and results are capped with a timeout.
-- **`search_reviews`** for opinions: hybrid search over 31k review passages — BM25 (DuckDB
+- **`search_reviews`** for opinions: hybrid search over 32k review passages — BM25 (DuckDB
   FTS) plus bge-small embeddings (ONNX Runtime, no PyTorch), merged with reciprocal rank
-  fusion. Answers cite passages as [R1], [R2]; the app lists only the cited sources.
+  fusion, then the top 20 reordered by a cross-encoder (ms-marco-MiniLM-L6, ONNX). Answers
+  cite passages as [R1], [R2]; the app lists only the cited sources.
 
 The model is any OpenAI-compatible endpoint (default: Groq's free tier,
 `openai/gpt-oss-120b`). Tool errors and provider-rejected tool calls go back to the model so
@@ -303,6 +304,29 @@ pass and fail across runs, hence `--repeat`), and Groq's free tier caps GPT-OSS-
 tokens per day *per account*, shared by the public app and evaluation runs; a rate-limited
 evaluation stops with a partial report instead of losing its results.
 
+**Retrieval benchmark** — `python -m imdb_insights.assistant retrieval-eval`, report in
+[`reports/retrieval_eval.md`](reports/retrieval_eval.md). The agent's answers can only be
+as good as the passages it is given, so search is measured on its own, without an LLM:
+240 known-item questions ([`evals/retrieval.json`](evals/retrieval.json)), written once by
+a different model (Qwen3) from 120 random review passages. Each passage gets a *keyword*
+question (may reuse its words) and a *paraphrase* question (reuses none of its content
+words, 5% overlap). Recall@6 is whether the source passage is among the six the agent sees:
+
+| search within the movie | keyword | paraphrase | all | top-1 hit (all) |
+|---|---|---|---|---|
+| BM25 only | 99% | 39% | 69% | 51% |
+| vectors only | 92% | 83% | 88% | 59% |
+| hybrid (RRF) | 98% | 67% | 82% | 50% |
+| **hybrid + cross-encoder** (production) | **100%** | **85%** | **92%** | **68%** |
+
+The benchmark found that equal-weight fusion *hurt* reworded questions: BM25 can only match
+incidental words there, and its ranking pushed the right passage down (vectors alone: 83%,
+fused: 67%).
+Weighting the vector ranking 2–3× did not fix it; a cross-encoder reranker over the fused
+top 20 did: +10 points of recall@6 (95% CI +5 to +15, paired bootstrap), at ~0.5 s per
+search on a laptop CPU. Candidate count and model were checked on two halves of the questions with
+consistent results (a larger reranker, mxbai-xsmall, was slightly better but 3× slower).
+
 ## MCP server
 
 The warehouse is also available as an [MCP](https://modelcontextprotocol.io) server, so Claude
@@ -314,7 +338,7 @@ no LLM key is needed.
 | `top_movies(limit, genre, decade)` | the Top 250 in rank order |
 | `movie_details(title)` | ratings from four sources, crew, cast, keywords, budget, awards |
 | `query_database(query)` | one guarded, read-only SELECT (same guardrails as the assistant) |
-| `search_reviews(query, movie, limit)` | hybrid review search with author, rating and link |
+| `search_reviews(query, movie, limit)` | hybrid, reranked review search with author, rating and link |
 
 Plus the `imdb-insights://schema` resource. All tools return structured output and are
 annotated read-only; anticipated failures (refused SQL, unknown movie) reach the client's
@@ -366,6 +390,8 @@ server imports.
       citations, guardrails and an evaluation set
 - [x] LLMOps: tracing, prompt versioning, a harder evaluation set with repeated runs;
       MCP server; Docker image built and smoke-tested in CI
+- [x] Retrieval benchmark (recall@k, MRR, paired bootstrap) and a cross-encoder reranker
+      chosen with it
 - [x] First-party data: reviews written in the app, moderated by hand, used as a live
       test set for the rating model
 

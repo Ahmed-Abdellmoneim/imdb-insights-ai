@@ -45,7 +45,9 @@ def _records(df: pd.DataFrame) -> list[dict[str, Any]]:
 
 
 def create_server(
-    db_path: Path | None = None, embedder_factory: Callable | None = None
+    db_path: Path | None = None,
+    embedder_factory: Callable | None = None,
+    reranker_factory: Callable | None = None,
 ) -> MCPServer:
     db_path = db_path or get_settings().data_dir / "processed" / DB_FILENAME
 
@@ -56,6 +58,14 @@ def create_server(
         from .assistant.embedder import Embedder
 
         return Embedder(get_settings().data_dir / "models" / "bge-small-en-v1.5")
+
+    @cache
+    def reranker():
+        if reranker_factory:
+            return reranker_factory()
+        from .assistant.reranker import Reranker, default_model_dir
+
+        return Reranker(default_model_dir(get_settings().data_dir))
 
     def require_warehouse() -> None:
         if not db_path.exists():
@@ -169,7 +179,8 @@ def create_server(
     @server.tool(annotations=READ_ONLY)
     def search_reviews(query: str, movie: str | None = None, limit: int = 6) -> dict[str, Any]:
         """User-review passages about a topic (e.g. "pacing", "the soundtrack"), optionally for
-        one movie. Hybrid keyword + semantic search; each passage has its author, rating and URL."""
+        one movie. Hybrid keyword + semantic search, reranked by a cross-encoder; each passage
+        has its author, rating and URL."""
         require_warehouse()
         con = search.connect(db_path)
         try:
@@ -182,6 +193,7 @@ def create_server(
                 query,
                 k=max(1, min(int(limit), 20)),
                 tmdb_id=found.tmdb_id if found else None,
+                reranker=reranker(),
             )
         finally:
             con.close()

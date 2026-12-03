@@ -1,4 +1,5 @@
-"""``uv run python -m imdb_insights.assistant {ask,eval}``."""
+"""``uv run python -m imdb_insights.assistant <command>``: ask, eval, traces and the
+retrieval benchmark (retrieval-questions, retrieval-eval)."""
 
 from __future__ import annotations
 
@@ -14,25 +15,50 @@ from ..ingest.pipeline import DB_FILENAME
 app = typer.Typer(add_completion=False, help="The movie assistant (step 4).")
 
 
-def build_agent(model: str | None = None):
+def llm_client():
     from openai import OpenAI
-
-    from .agent import Agent
-    from .embedder import Embedder
 
     settings = get_settings()
     if not settings.llm_api_key:
         typer.echo("Set LLM_API_KEY in .env (Groq's free tier works: console.groq.com).", err=True)
         raise typer.Exit(code=2)
-    client = OpenAI(
+    return OpenAI(
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key.get_secret_value(),
         max_retries=5,
         timeout=60,
     )
-    embedder = Embedder(settings.data_dir / "models" / "bge-small-en-v1.5")
-    db_path = settings.data_dir / "processed" / DB_FILENAME
-    return Agent(client, model or settings.llm_model, db_path, embedder), db_path
+
+
+def build_embedder():
+    from .embedder import Embedder
+
+    return Embedder(get_settings().data_dir / "models" / "bge-small-en-v1.5")
+
+
+def build_reranker():
+    from .reranker import Reranker, default_model_dir
+
+    return Reranker(default_model_dir(get_settings().data_dir))
+
+
+def db_file() -> Path:
+    return get_settings().data_dir / "processed" / DB_FILENAME
+
+
+def build_agent(model: str | None = None):
+    from .agent import Agent
+
+    client = llm_client()
+    db_path = db_file()
+    agent = Agent(
+        client,
+        model or get_settings().llm_model,
+        db_path,
+        build_embedder(),
+        reranker=build_reranker(),
+    )
+    return agent, db_path
 
 
 def traces_path() -> Path:
@@ -105,3 +131,62 @@ def traces(
     if write:
         (Path("reports") / "assistant_traces.md").write_text(text, encoding="utf-8")
     typer.echo(text)
+
+
+RETRIEVAL_CASES = Path("evals/retrieval.json")
+
+
+@app.command("retrieval-questions")
+def retrieval_questions(
+    model: Annotated[str, typer.Option(help="Question writer (not the agent's model).")] = (
+        "qwen/qwen3.8-27b"
+    ),
+    passages: Annotated[int, typer.Option(help="Passages to sample, one per movie.")] = 120,
+    seed: Annotated[int, typer.Option(help="Sampling seed.")] = 7,
+    out: Annotated[Path, typer.Option(help="Where to write the questions.")] = RETRIEVAL_CASES,
+) -> None:
+    """Write the retrieval benchmark's questions (run once; the file is committed)."""
+    from . import retrieval_eval as rv
+    from . import search
+
+    con = search.connect(db_file())
+    try:
+        sample = rv.sample_passages(con, passages, seed)
+    finally:
+        con.close()
+
+    def progress(i, total, passage, questions):
+        status = "skipped" if questions is None else "ok"
+        typer.echo(f"{i}/{total} {passage['title'][:40]}: {status}")
+
+    cases = rv.generate_questions(llm_client(), model, sample, on_progress=progress)
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(
+        json.dumps({"model": model, "seed": seed, "cases": cases}, indent=1, ensure_ascii=False)
+        + "\n",
+        encoding="utf-8",
+    )
+    typer.echo(f"{len(cases)} questions from {len(sample)} passages -> {out}")
+
+
+@app.command("retrieval-eval")
+def retrieval_eval(
+    cases: Annotated[Path, typer.Option(help="Benchmark questions.")] = RETRIEVAL_CASES,
+) -> None:
+    """Score each search method; write reports/retrieval_eval.md (no LLM calls)."""
+    from . import retrieval_eval as rv
+    from . import search
+
+    data = json.loads(cases.read_text(encoding="utf-8"))
+    con = search.connect(db_file())
+    try:
+        hits, stale, seconds = rv.score(
+            con, build_embedder(), data["cases"], reranker=build_reranker()
+        )
+    finally:
+        con.close()
+    report = rv.summarize(hits, data["cases"], stale, data["model"], seconds)
+    out = Path("reports") / "retrieval_eval.md"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(report, encoding="utf-8")
+    typer.echo(report)

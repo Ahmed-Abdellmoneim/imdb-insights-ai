@@ -2,7 +2,8 @@
 
 Keyword search finds exact names and phrases ("Hans Zimmer", "plot hole"); vector search
 finds paraphrases ("the story drags" for "pacing is slow"). Reciprocal rank fusion merges
-the two rankings without having to calibrate their very different score scales.
+the two rankings without having to calibrate their very different score scales; an
+optional cross-encoder (``reranker``) then reorders the fused top candidates.
 All SQL here is fixed and parameterized: no model-written text is ever executed.
 """
 
@@ -52,8 +53,71 @@ def find_movie(con: duckdb.DuckDBPyConnection, title: str) -> Movie | None:
     return Movie(int(row[0]), row[1], row[2]) if row else None
 
 
-def _ranked(con, sql: str, params: list) -> list[str]:
-    return [r[0] for r in con.execute(sql, params).fetchall()]
+def keyword_ranking(
+    con: duckdb.DuckDBPyConnection,
+    query: str,
+    *,
+    tmdb_id: int | None = None,
+    limit: int = CANDIDATES,
+) -> list[str]:
+    """Chunk ids by BM25 score, best first (passages without any query term are left out)."""
+    where, params = ("and tmdb_id = ?", [tmdb_id]) if tmdb_id is not None else ("", [])
+    sql = f"""
+        select chunk_id from (
+            select chunk_id, tmdb_id, fts_main_review_chunks.match_bm25(chunk_id, ?) as score
+            from review_chunks
+        ) where score is not null {where}
+        order by score desc limit {int(limit)}
+    """
+    return [r[0] for r in con.execute(sql, [query, *params]).fetchall()]
+
+
+def vector_ranking(
+    con: duckdb.DuckDBPyConnection,
+    query_vector,
+    *,
+    tmdb_id: int | None = None,
+    limit: int = CANDIDATES,
+) -> list[str]:
+    """Chunk ids by cosine similarity to an (already embedded) query, best first."""
+    where, params = ("and tmdb_id = ?", [tmdb_id]) if tmdb_id is not None else ("", [])
+    sql = f"""
+        select chunk_id from review_chunks
+        where true {where}
+        order by array_cosine_similarity(embedding, ?::FLOAT[{DIMENSIONS}]) desc
+        limit {int(limit)}
+    """
+    return [r[0] for r in con.execute(sql, [*params, list(map(float, query_vector))]).fetchall()]
+
+
+def passage_texts(con: duckdb.DuckDBPyConnection, chunk_ids: list[str]) -> list[tuple]:
+    return con.execute(
+        "select chunk_id, text from review_chunks where chunk_id in (select unnest(?))",
+        [chunk_ids],
+    ).fetchall()
+
+
+def rerank_ranking(con, reranker, query: str, fused: list[str]) -> list[str]:
+    """The fused ranking with its top candidates reordered by the cross-encoder."""
+    from .reranker import RERANK_CANDIDATES
+
+    head, tail = fused[:RERANK_CANDIDATES], fused[RERANK_CANDIDATES:]
+    texts = dict(passage_texts(con, head))
+    return reranker.rerank(query, head, [texts[c] for c in head]) + tail
+
+
+def rrf(*rankings: list[str]) -> dict[str, float]:
+    """Reciprocal rank fusion scores (higher is better)."""
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, chunk_id in enumerate(ranking, start=1):
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (RRF_K + rank)
+    return scores
+
+
+def fused_ranking(*rankings: list[str]) -> list[str]:
+    scores = rrf(*rankings)
+    return sorted(scores, key=scores.get, reverse=True)
 
 
 def hybrid_search(
@@ -63,35 +127,16 @@ def hybrid_search(
     *,
     k: int = 8,
     tmdb_id: int | None = None,
+    reranker=None,
 ) -> pd.DataFrame:
     """Top ``k`` passages with their review and movie metadata, best first."""
-    where, params = ("and tmdb_id = ?", [tmdb_id]) if tmdb_id is not None else ("", [])
-    keyword = _ranked(
-        con,
-        f"""
-        select chunk_id from (
-            select chunk_id, tmdb_id, fts_main_review_chunks.match_bm25(chunk_id, ?) as score
-            from review_chunks
-        ) where score is not null {where}
-        order by score desc limit {CANDIDATES}
-        """,
-        [query, *params],
-    )
-    vector = _ranked(
-        con,
-        f"""
-        select chunk_id from review_chunks
-        where true {where}
-        order by array_cosine_similarity(embedding, ?::FLOAT[{DIMENSIONS}]) desc
-        limit {CANDIDATES}
-        """,
-        [*params, embedder.embed_query(query).tolist()],
-    )
-    scores: dict[str, float] = {}
-    for ranking in (keyword, vector):
-        for rank, chunk_id in enumerate(ranking, start=1):
-            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (RRF_K + rank)
-    top = sorted(scores, key=scores.get, reverse=True)[:k]
+    keyword = keyword_ranking(con, query, tmdb_id=tmdb_id)
+    vector = vector_ranking(con, embedder.embed_query(query), tmdb_id=tmdb_id)
+    scores = rrf(keyword, vector)
+    ranking = sorted(scores, key=scores.get, reverse=True)
+    if reranker is not None and ranking:
+        ranking = rerank_ranking(con, reranker, query, ranking)
+    top = ranking[:k]
     if not top:
         return pd.DataFrame()
     meta = con.execute(
@@ -105,7 +150,8 @@ def hybrid_search(
         """,
         [top],
     ).df()
-    meta["score"] = meta["chunk_id"].map(scores)
+    meta["score"] = meta["chunk_id"].map(scores)  # fusion score (before any reranking)
+    meta["rank"] = meta["chunk_id"].map({c: i for i, c in enumerate(top, start=1)})
     meta["in_keyword"] = meta["chunk_id"].isin(keyword)
     meta["in_vector"] = meta["chunk_id"].isin(vector)
-    return meta.sort_values("score", ascending=False).reset_index(drop=True)
+    return meta.sort_values("rank").reset_index(drop=True)
