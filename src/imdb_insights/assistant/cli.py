@@ -4,6 +4,7 @@ retrieval benchmark (retrieval-questions, retrieval-eval)."""
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Annotated
 
@@ -189,4 +190,116 @@ def retrieval_eval(
     out = Path("reports") / "retrieval_eval.md"
     out.parent.mkdir(exist_ok=True)
     out.write_text(report, encoding="utf-8")
+    typer.echo(report)
+
+
+FAITHFULNESS_QUESTIONS = Path("evals/faithfulness.json")
+
+
+def faithfulness_dir() -> Path:
+    """Answers, judgements and the grading sheet: they quote reviews, so not in git."""
+    return get_settings().data_dir / "evals"
+
+
+@app.command("faithfulness-eval")
+def faithfulness_eval(
+    judge_model: Annotated[str, typer.Option(help="Judge (not the agent's model).")] = (
+        "qwen/qwen3.8-27b"
+    ),
+    questions: Annotated[int, typer.Option(help="Questions to create if none exist.")] = 30,
+    seed: Annotated[int, typer.Option(help="Seed for creating the questions.")] = 11,
+) -> None:
+    """Answer the opinion questions, judge every claim, write the report and grading sheet.
+
+    Answers already collected are kept, so a run stopped by a rate limit resumes.
+    """
+    from openai import RateLimitError
+
+    from . import faithfulness as ft
+    from . import search
+
+    if not FAITHFULNESS_QUESTIONS.exists():
+        con = search.connect(db_file())
+        try:
+            made = ft.make_questions(con, questions, seed)
+        finally:
+            con.close()
+        FAITHFULNESS_QUESTIONS.write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
+    cases = json.loads(FAITHFULNESS_QUESTIONS.read_text(encoding="utf-8"))
+
+    folder = faithfulness_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    answers_path = folder / "faithfulness_answers.json"
+    records = json.loads(answers_path.read_text(encoding="utf-8")) if answers_path.exists() else []
+    done = {r["id"] for r in records}
+    todo = [c for c in cases if c["id"] not in done]
+    if todo:
+        agent, _ = build_agent()
+        try:
+            for case in todo:
+                records.append(ft.collect_answer(agent, case))
+                answers_path.write_text(json.dumps(records, indent=1), encoding="utf-8")
+                typer.echo(f"answered {case['id']}: {case['question']}")
+        except RateLimitError as exc:
+            typer.echo(f"Stopped by the rate limit; rerun later to resume. {str(exc)[:160]}")
+            raise typer.Exit(code=3) from exc
+
+    judged_path = folder / "faithfulness_judged.json"
+    old = (
+        {j.id: j for j in ft.judged_from_json(json.loads(judged_path.read_text("utf-8")))}
+        if judged_path.exists()
+        else {}
+    )
+    client = llm_client()
+    judged = []
+    for record in records:
+        if record["answer"].startswith(ft.GAVE_UP):
+            judged.append(ft.Judged(record["id"], record["question"]))
+            continue
+        previous = old.get(record["id"])
+        if previous and not previous.error:
+            judged.append(previous)
+            continue
+        for _ in range(20):
+            try:
+                judged.append(ft.judge(client, judge_model, record))
+                break
+            except RateLimitError:
+                # Per-minute limits on free tiers: wait for the window to roll over.
+                time.sleep(30)
+        else:
+            typer.echo("The judge stayed rate-limited; rerun later to resume.")
+            raise typer.Exit(code=3)
+        judged_path.write_text(json.dumps(ft.judged_to_json(judged), indent=1), "utf-8")
+        typer.echo(f"judged {record['id']}: {len(judged[-1].claims)} claims")
+    judged_path.write_text(json.dumps(ft.judged_to_json(judged), indent=1), "utf-8")
+
+    sample = ft.sample_claims(judged)
+    (folder / "faithfulness_sample.json").write_text(json.dumps(sample, indent=1), "utf-8")
+    sheet = folder / "faithfulness_sheet.html"
+    sheet.write_text(ft.sheet_html(sample, records), encoding="utf-8")
+    report = ft.summarize(records, judged, judge_model)
+    (Path("reports") / "faithfulness_eval.md").write_text(report, encoding="utf-8")
+    typer.echo(report)
+    typer.echo(f"Grading sheet: {sheet.resolve()}")
+
+
+@app.command("faithfulness-agreement")
+def faithfulness_agreement(
+    grades: Annotated[Path, typer.Argument(help="faithfulness_grades.json from the sheet.")],
+    judge_model: Annotated[str, typer.Option(help="The judge used.")] = "qwen/qwen3.8-27b",
+    grader: Annotated[str, typer.Option(help="Who graded (shown in the report).")] = "a person",
+) -> None:
+    """Compare independent grades with the judge and add the result to the report."""
+    from . import faithfulness as ft
+
+    folder = faithfulness_dir()
+    records = json.loads((folder / "faithfulness_answers.json").read_text("utf-8"))
+    judged = ft.judged_from_json(
+        json.loads((folder / "faithfulness_judged.json").read_text("utf-8"))
+    )
+    sample = json.loads((folder / "faithfulness_sample.json").read_text("utf-8"))
+    text = ft.agreement(sample, json.loads(grades.read_text("utf-8")), judged, grader)
+    report = ft.summarize(records, judged, judge_model, agreement=text)
+    (Path("reports") / "faithfulness_eval.md").write_text(report, encoding="utf-8")
     typer.echo(report)

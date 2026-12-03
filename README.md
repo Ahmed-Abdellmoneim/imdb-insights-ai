@@ -327,6 +327,42 @@ top 20 did: +10 points of recall@6 (95% CI +5 to +15, paired bootstrap), at ~0.5
 search on a laptop CPU. Candidate count and model were checked on two halves of the questions with
 consistent results (a larger reranker, mxbai-xsmall, was slightly better but 3× slower).
 
+**Faithfulness of opinion answers** — `python -m imdb_insights.assistant faithfulness-eval`,
+report in [`reports/faithfulness_eval.md`](reports/faithfulness_eval.md). Good passages are
+not enough if the model then writes things they do not say. 30 opinion questions about
+random films ([`evals/faithfulness.json`](evals/faithfulness.json); aspect and wording
+varied, some about things the reviews never mention) were answered by the agent, and every
+answer was split into claims and checked against its passages by a judge from a different
+model family (Qwen3), following the RAGAS faithfulness metric. The judge sees each passage
+exactly as the agent did, reviewer rating included (leaving the rating out made correct
+claims like "R8 gives it 9/10" look unsupported, and moved the scores by ten points).
+
+A judge has to be checked before its numbers mean anything, so 60 of its verdicts (every
+rejection plus random acceptances) were graded blind by a stronger model, Claude Opus 5.5;
+no person has graded them yet, and the grading page for that is generated with the report.
+
+| | result |
+|---|---|
+| claims supported by a retrieved passage (judge) | 93% of 349 |
+| cited claims backed by their own citation (judge) | 91% of 253 |
+| judge's "not supported" confirmed by the second grader | 23 / 24 |
+| judge's "supported" confirmed by the second grader | 29 / 36 |
+| agreement (Cohen's kappa) | 0.73 |
+| **citation accuracy, corrected for the judge's leniency** | **~73%** |
+
+What the evaluation found:
+- 2 of 30 answers ran out of steps: when reviews did not mention the aspect asked about,
+  the model kept rewording the search. Fixed (a movie is searched at most twice per
+  question, the last step must answer, and the prompt explains that search always returns
+  the *closest* passages); both questions now get an honest "the reviews do not discuss
+  this" after one search.
+- The remaining unsupported claims are overreach rather than invention: one review
+  presented as "many reviewers", a reviewer's overall rating presented as their rating of
+  the aspect asked about, praise inferred from a bare cast list, and causes the reviews do
+  not state ("the low score stems from the script").
+- The judge is reliable when it rejects a claim but lenient when it accepts one, so its raw
+  scores overstate faithfulness; the corrected figure is the one to quote.
+
 ## MCP server
 
 The warehouse is also available as an [MCP](https://modelcontextprotocol.io) server, so Claude
@@ -392,6 +428,8 @@ server imports.
       MCP server; Docker image built and smoke-tested in CI
 - [x] Retrieval benchmark (recall@k, MRR, paired bootstrap) and a cross-encoder reranker
       chosen with it
+- [x] Faithfulness evaluation of opinion answers (RAGAS-style claim checking by a
+      different model family, judge checked against a second grader)
 - [x] First-party data: reviews written in the app, moderated by hand, used as a live
       test set for the rating model
 
