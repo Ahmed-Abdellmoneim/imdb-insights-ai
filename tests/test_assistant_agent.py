@@ -202,3 +202,44 @@ def test_other_provider_errors_still_raise(db):
 
     with pytest.raises(RuntimeError):
         _agent(Broken([]), db).ask("Anything")
+
+
+def test_repeated_searches_of_one_movie_are_capped(db):
+    searches = [
+        _reply(calls=[_tool_call(i, "search_reviews", query=q, movie="Interstellar")])
+        for i, q in enumerate(["music", "soundtrack", "score"])
+    ]
+    llm = ScriptedLLM([*searches, _reply("These reviews do not discuss the music.")])
+    answer = _agent(llm, db).ask("What about the music in Interstellar?")
+    assert [s.error for s in answer.steps] == [None, None, "search limit reached"]
+    assert "Not searched" in llm.requests[3][-1]["content"]
+    assert answer.text == "These reviews do not discuss the music."
+
+
+def test_other_movies_can_still_be_searched_after_the_cap(db):
+    calls = [
+        _reply(calls=[_tool_call(0, "search_reviews", query="a", movie="Interstellar")]),
+        _reply(calls=[_tool_call(1, "search_reviews", query="b", movie="interstellar ")]),
+        _reply(calls=[_tool_call(2, "search_reviews", query="c", movie="Arrival")]),
+        _reply("Done."),
+    ]
+    answer = _agent(ScriptedLLM(calls), db).ask("Compare")
+    assert [s.error for s in answer.steps] == [None, None, None]
+
+
+class RecordingLLM(ScriptedLLM):
+    def _create(self, **kwargs):
+        self.tool_choices = [*getattr(self, "tool_choices", []), kwargs["tool_choice"]]
+        return super()._create(**kwargs)
+
+
+def test_last_step_must_answer_without_tools(db):
+    sql = [
+        _reply(calls=[_tool_call(i, "run_sql", query="select 1")])
+        for i in range(agent.MAX_STEPS - 1)
+    ]
+    llm = RecordingLLM([*sql, _reply("Here is what I found.")])
+    answer = _agent(llm, db).ask("Something hard")
+    assert llm.tool_choices == ["auto"] * (agent.MAX_STEPS - 1) + ["none"]
+    assert llm.requests[-1][-1]["content"] == agent.FINAL_STEP_NOTE
+    assert answer.text == "Here is what I found." and not answer.stopped_early

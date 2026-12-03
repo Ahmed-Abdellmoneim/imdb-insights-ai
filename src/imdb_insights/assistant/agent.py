@@ -52,6 +52,14 @@ def cited_labels(text: str) -> set[str]:
 
 
 PASSAGES_PER_SEARCH = 6
+# Searching the same movie again rarely finds what the first searches did not: when reviews
+# do not discuss something, the model would otherwise reword the query until it ran out of
+# steps (2 of 30 answers in the faithfulness evaluation).
+SEARCHES_PER_MOVIE = 2
+FINAL_STEP_NOTE = (
+    "You have used the available steps. Answer now from the results you already have, and "
+    "say plainly what they do not cover."
+)
 
 SYSTEM_PROMPT = f"""\
 You are the assistant of "IMDb Insights", a project about the best-rated movies. You answer
@@ -71,6 +79,9 @@ Rules:
   also inside tables and lists (a bare R2 is not a citation). Only cite labels you received.
 - If a tool returns an error, fix the call and try again. If the data cannot answer the
   question, say so plainly.
+- search_reviews always returns the closest passages, even when none of them discusses the
+  topic. If they do not cover what was asked, say that these reviews do not discuss it (and
+  briefly what they do say) instead of searching again; rewording rarely helps.
 - Politely decline requests unrelated to movies or to this data.
 - Be concise. Use a short markdown table for lists of more than three items.
 """
@@ -165,6 +176,21 @@ class Agent:
         return result.to_text()
 
     def _search_reviews(self, args: dict, answer: Answer) -> str:
+        movie_key = (args.get("movie") or "").strip().lower()
+        earlier = [
+            s
+            for s in answer.steps[:-1]
+            if s.tool == "search_reviews"
+            and (s.arguments.get("movie") or "").strip().lower() == movie_key
+            and not s.error
+        ]
+        if len(earlier) >= SEARCHES_PER_MOVIE:
+            answer.steps[-1].error = "search limit reached"
+            return (
+                f"Not searched: reviews{' of ' + args['movie'] if args.get('movie') else ''} "
+                f"were already searched {len(earlier)} times. Answer from the passages you "
+                "have; if they do not cover the question, say so."
+            )
         con = search.connect(self.db_path)
         try:
             movie = search.find_movie(con, args["movie"]) if args.get("movie") else None
@@ -223,13 +249,18 @@ class Agent:
             *(history or []),
             {"role": "user", "content": question},
         ]
-        for _ in range(MAX_STEPS):
+        for step in range(MAX_STEPS):
+            final = step == MAX_STEPS - 1
+            if final and answer.steps:
+                # Last step: no more tools, so the model answers with what it has instead of
+                # the loop ending without an answer.
+                messages.append({"role": "user", "content": FINAL_STEP_NOTE})
             try:
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=messages,
                     tools=TOOLS,
-                    tool_choice="auto",
+                    tool_choice="none" if final else "auto",
                     temperature=self.temperature,
                 )
             except Exception as exc:  # noqa: BLE001 - re-raised unless it is a bad tool call
